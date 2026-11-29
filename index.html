@@ -189,15 +189,16 @@ $('go').onclick=async()=>{
   if(body.length<5){ $('err').textContent='Алдымен тексеретін мәтінді, сілтемені немесе транскриптті енгізіңіз.'; return; }
   $('go').disabled=true; $('spin').classList.add('on');
   try{
+    let dbg='';
     try{
       const resp=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:kind,text:body})});
       if(resp.status===429){ $('err').textContent='Сұраныс тым көп. Бір минуттан кейін қайталаңыз.'; return; }
-      if(!resp.ok) throw new Error('http '+resp.status);
+      if(!resp.ok){ let d=''; try{ const j=await resp.json(); d=j.detail||''; }catch(x){} dbg=d||('http '+resp.status); throw new Error('http'); }
       const data=await resp.json();
       show(data,'Талдауды ЖИ (Gemini) жасады.');
       return;
     }catch(e){ /* fall through to offline mode */ }
-    show(offline(body),'ЖИ қолжетімсіз, қарапайым ережелер режимі қолданылды.');
+    show(offline(body),'ЖИ қолжетімсіз, қарапайым ережелер режимі қолданылды.'+(dbg?' ['+dbg+']':''));
   } finally { $('go').disabled=false; $('spin').classList.remove('on'); }
 };
 </script>
