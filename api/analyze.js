@@ -104,4 +104,5 @@ module.exports = async (req, res) => {
   }
   if (got) { res.status(200).json(got); return; }
   const rate = errors.some(e => e.endsWith(':429')) && errors.every(e => e.endsWith(':429'));
-  res.status(rate ? 429 : 502).json({ error: 
+  res.status(rate ? 429 : 502).json({ error: 'upstream', detail: errors.slice(-4).join(' | ') });
+};
