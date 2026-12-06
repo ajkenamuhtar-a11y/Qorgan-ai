@@ -86,9 +86,9 @@ module.exports = async (req, res) => {
   const t0 = Date.now();
   const left = () => 56000 - (Date.now() - t0);
   const errors = [];
-  const primary = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+  const primary = process.env.GEMINI_MODEL || 'gemini-flash-latest';
   // models to rotate through; 503 = server busy -> retry, 429/404 -> drop that model
-  let pool = [primary, 'gemini-flash-latest'].filter((m, i, a) => a.indexOf(m) === i);
+  let pool = [primary, 'gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-2.5-flash-lite'].filter((m, i, a) => a.indexOf(m) === i);
   let got = null, round = 0;
   while (!got && pool.length && left() > 9000 && round < 8) {
     for (const m of pool.slice()) {
@@ -104,5 +104,4 @@ module.exports = async (req, res) => {
   }
   if (got) { res.status(200).json(got); return; }
   const rate = errors.some(e => e.endsWith(':429')) && errors.every(e => e.endsWith(':429'));
-  res.status(rate ? 429 : 502).json({ error: 'upstream', detail: errors.slice(-4).join(' | ') });
-};
+  res.status(rate ? 429 : 502).json({ error: 
