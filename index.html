@@ -2,65 +2,409 @@
 <html lang="kk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#120a33">
-<meta name="description" content="Qorgan AI — алаяқтық хабарламаларды жасанды интеллект арқылы тексеру">
+<title>Qorgan AI — ЖИ қорғаны</title>
+<meta name="description" content="Qorgan AI — SMS, сілтеме және қоңырауды тексеретін алаяқтықтан қорғайтын ЖИ-көмекші">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Qorgan AI">
-<title>Басты бет · Qorgan AI</title>
-<script>
-try{var t=localStorage.getItem('qa-theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}
-</script>
-<link rel="stylesheet" href="/css/style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0620">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0620;--gl:rgba(33,23,80,.66);--ln:rgba(165,145,255,.24);--tx:#f1edff;--mu:#b3abdb;--pr:#7b5cff;--ac:#22d3c5;--ok:#4fe3a8;--wa:#ffc45c;--bd:#ff6b7a;--okb:rgba(79,227,168,.14);--wab:rgba(255,196,92,.14);--bdb:rgba(255,107,122,.16);--fi:#14102f;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{--bg:#f1eeff;--gl:rgba(255,255,255,.82);--ln:#d8d0f6;--tx:#1a1238;--mu:#5b5479;--pr:#5a3df0;--ac:#0b8f85;--ok:#0b7a54;--wa:#9a5a00;--bd:#c4252f;--okb:#dff4ea;--wab:#fff0d6;--bdb:#fde3e5;--fi:#fff;color-scheme:light}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "PT Sans",system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 400px at 85% 8%,#7b5cff55,transparent 70%),radial-gradient(500px 380px at 5% 40%,#22d3c540,transparent 70%),radial-gradient(520px 420px at 70% 95%,#ff4fa133,transparent 70%)}
+:root[data-theme="light"] body::before{opacity:.45}
+h1,h2,h3{font-family:"PT Serif",Georgia,serif;line-height:1.2;margin:0 0 .5em}h1{font-size:clamp(1.8rem,5vw,2.9rem)}h2{font-size:1.45rem}h3{font-size:1.1rem}p{margin:0 0 .8em}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.side{position:fixed;inset:0 auto 0 0;width:258px;background:rgba(10,6,32,.92);backdrop-filter:blur(14px);border-right:1px solid var(--ln);color:#efeaff;padding:calc(16px + env(safe-area-inset-top,0px)) 12px 16px;display:flex;flex-direction:column;gap:3px;z-index:30;transition:transform .25s;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:10px;font:700 1.25rem "PT Serif",serif;padding:0 8px 12px}
+.nb{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;color:#cfc6f5;padding:10px 12px;border-radius:11px}
+.nb:hover{background:#ffffff14}.nb.on{background:linear-gradient(90deg,#7b5cff,#5a3df0);color:#fff;font-weight:700}
+.sp{flex:1}.lg{display:flex;gap:4px;margin:8px 4px}.lg button{flex:1;background:#ffffff14;border:1px solid #ffffff22;color:#efeaff;border-radius:9px;padding:6px 0;font-weight:700}.lg button.on{background:var(--ac);color:#06201d;border-color:var(--ac)}
+.st{font-size:.85rem;padding:6px 12px;color:#b9b0e6}
+.top{display:none;position:sticky;top:0;z-index:20;background:rgba(10,6,32,.94);backdrop-filter:blur(10px);color:#fff;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px}
+.top .brand{padding:0;flex:1;font-size:1.1rem}.top .lg{margin:0}.top .lg button{padding:6px 9px}
+.ib{background:#ffffff1f;border:0;color:#fff;border-radius:10px;width:40px;height:40px;font-size:1.2rem}
+.scrim{display:none;position:fixed;inset:0;background:#000a;z-index:25}
+main{margin-left:258px;padding:30px clamp(14px,4vw,46px) 70px;max-width:1120px}
+.view{display:none}.view.on{display:block;animation:fi .35s}@keyframes fi{from{opacity:0;transform:translateY(8px)}}
+.card{background:var(--gl);backdrop-filter:blur(10px);border:1px solid var(--ln);border-radius:16px;padding:18px;margin-bottom:16px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.grid .card{margin:0}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center;border:1px solid var(--ln);border-radius:22px;padding:clamp(18px,4vw,40px);margin-bottom:20px;background:linear-gradient(135deg,rgba(123,92,255,.28),rgba(34,211,197,.1) 70%)}
+.hero p{color:var(--mu);max-width:56ch}
+.radar{width:100%;max-width:300px;margin:auto}
+.sweep{transform-origin:100px 100px;animation:rot 3.6s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
+.blip{animation:bl 2.4s ease-in-out infinite}.blip:nth-of-type(2){animation-delay:.8s}.blip:nth-of-type(3){animation-delay:1.5s}@keyframes bl{0%,100%{opacity:.15}50%{opacity:1}}
+.btn{background:linear-gradient(135deg,#7b5cff,#5a3df0);color:#fff;border:0;border-radius:11px;padding:11px 18px;font-weight:700;box-shadow:0 6px 18px #5a3df044}
+.btn.g{background:transparent;color:var(--tx);border:1px solid var(--ln);box-shadow:none}.btn.sm{padding:7px 12px;font-size:.9rem}.btn.dg{background:var(--bd);color:#1a0508;box-shadow:none}.btn[disabled]{opacity:.55;cursor:wait}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.tabs{display:flex;gap:6px;background:var(--ln);padding:4px;border-radius:13px;width:fit-content;max-width:100%;overflow-x:auto}
+.tab{border:0;background:none;padding:9px 16px;border-radius:10px;color:var(--mu);white-space:nowrap}.tab.on{background:var(--fi);color:var(--tx);font-weight:700}
+textarea,input[type=text],input[type=search],select{width:100%;background:var(--fi);border:1px solid var(--ln);border-radius:11px;padding:11px}
+textarea{min-height:130px;resize:vertical}
+.chip{border:1px solid var(--ln);background:var(--fi);border-radius:99px;padding:6px 13px;font-size:.92rem}.chip.on{background:var(--ac);color:#06201d;border-color:var(--ac);font-weight:700}
+.stat{font:700 2.1rem "PT Serif",serif}.mu{color:var(--mu)}
+.meter{height:12px;border-radius:9px;background:var(--ln);overflow:hidden;display:flex}.meter i{display:block;height:100%;width:0;transition:width .6s}
+.bk{display:inline-block;padding:3px 11px;border-radius:99px;font-weight:700;font-size:.9rem}.bk.ok{background:var(--okb);color:var(--ok)}.bk.wa{background:var(--wab);color:var(--wa)}.bk.bd{background:var(--bdb);color:var(--bd)}.bk.ac{background:var(--fi);color:var(--ac)}
+.lv-ok{color:var(--ok)}.lv-wa{color:var(--wa)}.lv-bd{color:var(--bd)}
+.ring{width:96px;height:96px;flex-shrink:0}
+.ev{list-style:none;padding:0;margin:0}.ev li{padding:9px 12px;border-left:4px solid var(--wa);background:var(--fi);border-radius:8px;margin-bottom:7px}.ev li.h{border-color:var(--bd)}.ev li b{display:block}
+.steps{counter-reset:s;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.steps .card{counter-increment:s;margin:0;position:relative;padding-top:42px}.steps .card::before{content:counter(s);position:absolute;top:12px;left:16px;width:26px;height:26px;border-radius:50%;background:var(--ac);color:#06201d;font-weight:700;text-align:center;line-height:26px}
+details{border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin-bottom:8px;background:var(--gl)}summary{cursor:pointer;font-weight:700}
+.hi{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;border-bottom:1px solid var(--ln);padding:12px 0}.hi:last-child{border:0}.hi p{margin:2px 0}
+.chat{height:min(56vh,480px);overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding:4px;margin-bottom:10px}
+.m{padding:10px 14px;border-radius:14px;max-width:88%;white-space:pre-wrap;overflow-wrap:anywhere}.m.u{align-self:flex-end;background:linear-gradient(135deg,#7b5cff,#5a3df0);color:#fff}.m.a{background:var(--fi);border:1px solid var(--ln)}.m.ty{opacity:.7}
+.ma{display:flex;gap:6px;margin-top:6px}.ma button{background:none;border:1px solid var(--ln);border-radius:8px;font-size:.8rem;padding:2px 8px;color:var(--mu)}
+.mic.on{background:var(--bd);color:#1a0508}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:16px;z-index:50}.modal.on{display:flex}.mb{background:var(--fi);border:1px solid var(--ln);border-radius:18px;padding:22px;max-width:500px;width:100%;max-height:85vh;overflow:auto}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:#efeaff;color:#120a33;padding:11px 18px;border-radius:12px;opacity:0;transition:.25s;z-index:60;pointer-events:none;max-width:90vw}.toast.on{opacity:1;transform:translate(-50%,0)}
+.opt{display:block;width:100%;text-align:left;background:var(--fi);border:1px solid var(--ln);border-radius:11px;padding:11px;margin-bottom:8px}.opt.r{border-color:var(--ok);background:var(--okb)}.opt.w{border-color:var(--bd);background:var(--bdb)}
+.ck{display:flex;gap:10px;padding:7px 0}.ck input{width:20px;height:20px;margin-top:3px}
+.note{border-left:4px solid var(--ac);padding:8px 12px;background:var(--fi);border-radius:8px;font-size:.93rem}
+@media(max-width:899px){.side{transform:translateX(-100%)}.side.on{transform:none}.scrim.on{display:block}.top{display:flex}main{margin-left:0;padding-top:16px}.hero{grid-template-columns:1fr}.radar{max-width:200px}.side .lg{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+html.nosc,html.nosc body{overflow:hidden}
+#splash{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#5b3fd0 0,transparent 55%),linear-gradient(160deg,#0d0723 0%,#241160 60%,#3a1f94 100%);color:#fff;text-align:center;cursor:pointer;transition:opacity .6s ease,transform .6s ease}
+#splash.out{opacity:0;transform:scale(1.06);pointer-events:none}
+#splash .si{display:flex;flex-direction:column;align-items:center;padding:20px;position:relative}
+#splash .rob{width:150px;height:150px;border-radius:40px;background:#05030f;object-fit:cover;border:1px solid rgba(185,163,255,.45);position:relative;z-index:2;animation:sbounce 1s cubic-bezier(.2,1.4,.4,1) both,sfloat 4s ease-in-out 1s infinite,sglow 2.5s ease-in-out infinite}
+#splash .rg{position:absolute;top:20px;left:50%;width:150px;height:150px;margin-left:-75px}
+#splash .rg i{position:absolute;inset:0;border-radius:40px;border:2px solid rgba(185,163,255,.7);animation:sripple 2.4s ease-out infinite}
+#splash .rg i:nth-child(2){animation-delay:1.2s}
+#splash .bub{margin-top:18px;background:rgba(255,255,255,.14);border:1px solid rgba(185,163,255,.5);border-radius:18px;padding:9px 16px;font-size:15px;font-weight:700;opacity:0;animation:sfade .6s ease .9s both}
+#splash .stt{font:700 44px "PT Serif",Georgia,serif;margin:18px 0 4px;opacity:0;animation:sup .7s ease .4s both}
+#splash .stt span{color:#b9a3ff}
+#splash .wel{font:700 24px "PT Serif",Georgia,serif;margin:0;opacity:0;background:linear-gradient(90deg,#fff,#b9a3ff,#fff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sup .7s ease 1.3s both,sshine 2s linear 1.3s infinite}
+#splash .bar{width:200px;height:5px;border-radius:9px;background:rgba(255,255,255,.15);margin-top:26px;overflow:hidden}
+#splash .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7c5cff,#22d3c5);animation:sload 2.6s ease-in-out .2s forwards}
+#splash .skip{margin:14px 0 0;font-size:12px;color:#9a93c4;opacity:0;animation:sfade .6s ease 1.6s both}
+@keyframes sbounce{0%{opacity:0;transform:scale(.2) translateY(40px)}100%{opacity:1;transform:none}}
+@keyframes sfloat{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-12px) rotate(1.5deg)}}
+@keyframes sglow{0%,100%{box-shadow:0 0 18px rgba(139,108,255,.35)}50%{box-shadow:0 0 38px rgba(177,140,255,.75)}}
+@keyframes sripple{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.9);opacity:0}}
+@keyframes sup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes sfade{from{opacity:0}to{opacity:1}}
+@keyframes sload{to{width:100%}}
+@keyframes sshine{to{background-position:-200% 0}}
+@media(max-width:420px){#splash .stt{font-size:36px}#splash .wel{font-size:21px}}
+</style>
 </head>
 <body>
-<div id="splash"><div class="sp-in"><div class="ring"><i></i><i></i></div><img class="sp xl" src="/img/hero.webp" alt=""><div class="bubble">Сәлем! 👋 Мен — Қорған AI көмекшісімін</div><h1 class="stitle">Qorgan <span>AI</span></h1><p class="swel">Қош келдіңіз!</p><div class="sbar"><i></i></div><p class="sskip">Өту үшін басыңыз</p></div></div>
-<script src="/js/splash.js"></script>
-<header class="site"><div class="w">
-  <button class="tb burger" id="burger" type="button" aria-label="Мәзір">☰<span class="bl"> Мәзір</span></button>
-  <a class="logo" href="/index.html"><img class="sp" src="/img/hero.webp" alt="">Qorgan <span>AI</span></a>
-  <div class="tools"><button class="tb" id="fsm" type="button" aria-label="Қаріпті кішірейту">A-</button><button class="tb" id="fsp" type="button" aria-label="Қаріпті үлкейту">A+</button><button class="tb" id="theme" type="button" aria-label="Тақырыпты ауыстыру">☀️</button></div>
-</div></header>
-<div class="ov" id="ov"></div>
-<nav class="drawer" id="nav"><div class="dh"><b>Qorgan <span>AI</span></b><button class="tb" id="nclose" type="button" aria-label="Жабу">✕</button></div><a href="/index.html" class="on"><span>🏠</span>Басты бет</a><a href="/check.html"><span>🔍</span>Тексеру</a><a href="/chat.html"><span>💬</span>ЖИ-чат</a><a href="/news.html"><span>📰</span>Жаңалықтар</a><a href="/learn.html"><span>🎮</span>Үйрен</a><a href="/help.html"><span>🚨</span>Көмек</a><a href="/about.html"><span>👥</span>Жоба туралы</a><div class="df">Алаяқтан қорғау көмекшісі<br>Команда Nova</div></nav>
-<section class="hero"><div class="w">
-  <div><span class="pill">Қазақстандықтарды кибер-алаяқтардан қорғау · Тегін · Тіркеусіз</span>
-  <h1>Күмәнді хабарламаны <span>жасанды интеллект</span> арқылы бірнеше секундта тексеріңіз</h1>
-  <p class="lead2">Qorgan AI алаяқтық белгілерін табады, қауіп деңгейін көрсетеді және не істеу керегін қазақ тілінде түсіндіреді.</p>
-  <div class="cta"><a class="btn" href="/check.html">🛡️ Тексеруді бастау</a><a class="btn out" href="/chat.html">💬 ЖИ-чат</a></div></div>
-  <div class="art"><img class="sp xl" src="/img/hero.webp" alt="Qorgan AI"></div>
-</div></section>
-<main class="w">
-  <div class="card pull">
-    <p class="lead">⚡ Жылдам тексеру</p>
-    <p class="how">Күмәнді хабарламаны осы жерге қойыңыз. Нәтиже келесі бетте ашылады.</p>
-    <textarea id="quick" placeholder="Мысалы: «Картаңыз бұғатталды, СМС-кодты айтыңыз...»" style="min-height:100px"></textarea>
-    <div class="row"><button class="btn" id="qgo" type="button">🔍 Тексеру</button><button class="ghost" id="qex" type="button">Мысал көрсету</button></div>
-    <div class="err" id="qerr"></div>
-  </div>
+<div id="splash"><div class="si"><div class="rg"><i></i><i></i></div><img class="rob" src="/img/hero.webp" alt=""><div class="bub">Сәлем! 👋 Мен — Қорған AI көмекшісімін</div><div class="stt">Qorgan <span>AI</span></div><p class="wel">Қош келдіңіз!</p><div class="bar"><i></i></div><p class="skip">Өту үшін басыңыз</p></div></div>
+<script>(function(){var s=document.getElementById('splash');if(!s)return;var seen=false;try{seen=sessionStorage.getItem('qa-splash')==='1';}catch(e){}if(seen){s.remove();return;}try{sessionStorage.setItem('qa-splash','1');}catch(e){}document.documentElement.classList.add('nosc');function done(){if(!s.parentNode)return;s.classList.add('out');document.documentElement.classList.remove('nosc');setTimeout(function(){if(s.parentNode)s.remove();},700);}s.onclick=done;setTimeout(done,3000);})();</script>
+<header class="top"><button class="ib" id="burger" aria-label="Menu">☰</button><div class="brand">🛡️ Qorgan AI</div><div class="lg" data-lg></div><button class="ib" data-theme-btn aria-label="Theme">🌓</button></header>
+<div class="scrim" id="scrim"></div>
+<nav class="side" id="side" aria-label="Menu">
+<div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5 13 12 15 7-2 12-7.5 12-15V7z" fill="#7b5cff"/><path d="m10.5 16 4 4 7-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Qorgan AI</div>
+<button class="nb" data-v="home">🏠 <span data-t="Басты бет|Главная|Home"></span></button>
+<button class="nb" data-v="scan">🔎 <span data-t="Тексеру|Проверка|Scan"></span></button>
+<button class="nb" data-v="chat">💬 <span data-t="ЖИ-көмекші|ИИ-помощник|AI assistant"></span></button>
+<button class="nb" data-v="sim">🎭 <span data-t="Жаттықтырғыш|Тренажёр|Simulator"></span></button>
+<button class="nb" data-v="learn">📚 <span data-t="Нұсқаулық|Руководство|Guide"></span></button>
+<button class="nb" data-v="quiz">🧠 <span data-t="Тест|Тест|Quiz"></span></button>
+<button class="nb" data-v="history">🗂️ <span data-t="Тарих|История|History"></span></button>
+<button class="nb" data-v="help">🆘 <span data-t="Көмек алу|Получить помощь|Get help"></span></button>
+<button class="nb" data-v="about">ℹ️ <span data-t="Жоба туралы|О проекте|About"></span></button>
+<div class="sp"></div><div class="lg" data-lg></div>
+<div class="st" id="aist"></div>
+<button class="nb" data-theme-btn>🌓 <span data-t="Тақырып|Тема|Theme"></span></button>
+</nav>
 
-  <div class="grid st" style="margin:6px 0 4px">
-    <div class="card stat" style="margin:0"><div class="n" id="s-n">0</div><div class="l">бүгін осы құрылғыда тексерілді</div></div>
-    <div class="card stat" style="margin:0"><div class="n" id="s-x">0</div><div class="l">қауіпті деп танылды (бүгін)</div></div>
-    <div class="card stat" style="margin:0"><div class="n" id="s-t">0</div><div class="l">барлық тексеру осы құрылғыда</div></div>
-  </div>
-  <p class="hint" style="text-align:center">Бұл санауыштар тек сіздің құрылғыңыздағы нақты тексерулерді санайды. Біз басқа адамдардың деректерін көрсетпейміз.</p>
+<main>
+<section class="view" id="v-home">
+<div class="hero"><div>
+<h1 data-t="Алаяқты бірінші сөзінен таны|Узнай мошенника с первого слова|Spot the scam before it spots you"></h1>
+<p data-t="<b>Qorgan AI</b> («Қорған» — қамал, қорғаныс) — алаяқтықтан қорғайтын ЖИ-көмекші. Күмәнді SMS, сілтеме мен қоңырауды секундта тексеріп, не істеу керегін түсіндіреді.|<b>Qorgan AI</b> («Қорған» по-казахски — крепость) — ИИ-помощник против мошенников. За секунды проверяет подозрительные SMS, ссылки и звонки и объясняет, что делать.|<b>Qorgan AI</b> (“Qorgan” means fortress in Kazakh) is an AI helper against fraud. It checks suspicious SMS, links and calls in seconds and tells you what to do."></p>
+<div class="row"><button class="btn" data-go="scan" data-t="🔎 Тексеруді бастау|🔎 Начать проверку|🔎 Start scanning"></button><button class="btn g" data-go="chat" data-t="💬 ЖИ-мен сөйлесу|💬 Поговорить с ИИ|💬 Talk to the AI"></button></div></div>
+<svg class="radar" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3c5" stop-opacity="0"/><stop offset="1" stop-color="#22d3c5" stop-opacity=".7"/></linearGradient></defs>
+<g fill="none" stroke="#22d3c5" stroke-opacity=".4"><circle cx="100" cy="100" r="95"/><circle cx="100" cy="100" r="65"/><circle cx="100" cy="100" r="35"/><path d="M100 5v190M5 100h190"/></g>
+<g class="sweep"><path d="M100 100 100 5A95 95 0 0 1 195 100Z" fill="url(#sw)" transform="rotate(-90 100 100)"/></g>
+<circle class="blip" cx="140" cy="60" r="5" fill="#ff6b7a"/><circle class="blip" cx="62" cy="128" r="5" fill="#ffc45c"/><circle class="blip" cx="128" cy="140" r="5" fill="#ff6b7a"/>
+<path d="M100 78 78 87v14c0 12 9 21 22 25 13-4 22-13 22-25V87z" fill="#7b5cff"/><path d="m90 102 7 7 14-15" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 
-  <div class="sec c"><h2>Қорған AI не істей алады?</h2><p>Алаяқтан қорғану үшін қажетті бәрі бір жерде</p></div>
-  <div class="grid g3"><a class="tile" href="/check.html"><div class="ic">🔍</div><b>Алаяқтықты тексеру</b><span>SMS, сілтеме немесе қоңырау мәтінін ЖИ арқылы бір сәтте талдаңыз.</span></a><a class="tile" href="/chat.html"><div class="ic">💬</div><b>ЖИ-чат</b><span>Алаяқтық туралы сұрақ қойыңыз, ЖИ қазақ тілінде түсіндіреді.</span></a><a class="tile" href="/news.html"><div class="ic">📰</div><b>Жаңалықтар мен мақалалар</b><span>Алаяқтық схемалары, қалай танимыз және не істеу керек.</span></a><a class="tile" href="/learn.html"><div class="ic">🎮</div><b>Үйрен және ойна</b><span>Тренажер, 6 негізгі белгі және терминдер сөздігі.</span></a><a class="tile" href="/help.html"><div class="ic">🚨</div><b>Алданып қалдым</b><span>Алғашқы 15 минуттағы қадамдар және сенім телефондары.</span></a><a class="tile" href="/about.html"><div class="ic">👥</div><b>Жоба туралы</b><span>Команда, технология, құпиялылық және жиі қойылатын сұрақтар.</span></a></div>
+<h2 data-t="Qorgan AI не істейді?|Что делает Qorgan AI?|What does Qorgan AI do?"></h2>
+<div class="grid">
+<div class="card"><h3 data-t="🔎 Анықтайды|🔎 Обнаруживает|🔎 Detects"></h3><p class="mu" data-t="Мәтін, сілтеме мен қоңырау сөзіндегі алаяқтық белгілерін ЖИ мен ережелер арқылы табады.|Находит признаки обмана в тексте, ссылках и словах звонка с помощью ИИ и правил.|Finds fraud signs in text, links and call transcripts using AI and rules."></p><button class="btn sm" data-go="scan" data-t="Ашу|Открыть|Open"></button></div>
+<div class="card"><h3 data-t="🎓 Үйретеді|🎓 Обучает|🎓 Teaches"></h3><p class="mu" data-t="ЖИ алаяқ рөлін ойнап, қауіпсіз жағдайда қарсы тұруды жаттықтырады.|ИИ играет роль мошенника, и вы безопасно тренируетесь отвечать.|The AI plays a scammer so you can practise safely."></p><button class="btn sm" data-go="sim" data-t="Жаттығу|Тренироваться|Practise"></button></div>
+<div class="card"><h3 data-t="🛟 Қорғайды|🛟 Защищает|🛟 Protects"></h3><p class="mu" data-t="Қате жасасаңыз, қадам-қадам жоспар береді, ЖИ-көмекші кез келген сұраққа жауап береді.|Если вы ошиблись — пошаговый план, а ИИ-помощник ответит на любой вопрос.|If you slip, you get a step-by-step plan and the assistant answers any question."></p><button class="btn sm" data-go="help" data-t="Көмек|Помощь|Help"></button></div>
+</div>
+<h2 style="margin-top:22px" data-t="Қалай жұмыс істейді|Как это работает|How it works"></h2>
+<div class="steps">
+<div class="card"><h3 data-t="Қойыңыз|Вставьте|Paste"></h3><p class="mu" data-t="Күмәнді мәтінді, сілтемені немесе қоңырауда айтылғанды енгізіңіз. Дауыспен де болады.|Вставьте подозрительный текст, ссылку или слова из звонка. Можно голосом.|Paste a suspicious text, link or what was said on the call. Voice works too."></p></div>
+<div class="card"><h3 data-t="ЖИ талдайды|ИИ анализирует|AI analyses"></h3><p class="mu" data-t="Алдымен құрылғыдағы ережелер, содан кейін Google Gemini ЖИ-і мағынасын талдап, тәуекелді бағалайды.|Сначала правила на устройстве, затем ИИ Google Gemini разбирает смысл и оценивает риск.|First on-device rules, then Google Gemini AI reads the meaning and rates the risk."></p></div>
+<div class="card"><h3 data-t="Әрекет етіңіз|Действуйте|Act"></h3><p class="mu" data-t="Дәлелдер, нақты қадамдар және алаяққа жауап үлгісін аласыз. Ескертуді жақындарға жібересіз.|Получите доводы, шаги и образец ответа. Предупреждение можно отправить близким.|You get evidence, clear steps and a sample reply. Share the warning with family."></p></div>
+</div>
+<div class="grid" style="margin-top:20px">
+<div class="card"><div class="stat" id="s-all">0</div><div class="mu" data-t="Тексеру|Проверок|Scans"></div></div>
+<div class="card"><div class="stat lv-bd" id="s-bd">0</div><div class="mu" data-t="Қауіпті|Опасных|Dangerous"></div></div>
+<div class="card"><div class="stat lv-wa" id="s-wa">0</div><div class="mu" data-t="Күмәнді|Подозрительных|Suspicious"></div></div>
+<div class="card"><div class="stat lv-ok" id="s-ok">0</div><div class="mu" data-t="Қауіпсіз|Безопасных|Safe"></div></div>
+</div>
+<div class="card" style="margin-top:16px"><div class="meter"><i id="b-bd" style="background:var(--bd)"></i><i id="b-wa" style="background:var(--wa)"></i><i id="b-ok" style="background:var(--ok)"></i></div><p class="mu" id="s-note" style="margin:8px 0 0"></p></div>
+<div class="card"><h3 data-t="💡 Күннің кеңесі|💡 Совет дня|💡 Tip of the day"></h3><p id="tip"></p><button class="btn g sm" id="tipn" data-t="Келесі кеңес|Следующий совет|Next tip"></button></div>
+<h2 data-t="Жиі қойылатын сұрақтар|Частые вопросы|FAQ"></h2><div id="faq"></div>
+</section>
 
+<section class="view" id="v-scan">
+<h1 data-t="ЖИ-тексеру|ИИ-проверка|AI scan"></h1>
+<div class="tabs"><button class="tab on" data-tb="text" data-t="Мәтін|Текст|Text"></button><button class="tab" data-tb="link" data-t="Сілтеме|Ссылка|Link"></button><button class="tab" data-tb="call" data-t="Қоңырау|Звонок|Call"></button></div>
+<div class="card" style="margin-top:14px">
+<div id="t-text"><p class="mu" data-t="SMS, WhatsApp, Telegram немесе Instagram-дағы хабарламаны қойыңыз.|Вставьте сообщение из SMS, WhatsApp, Telegram или Instagram.|Paste a message from SMS, WhatsApp, Telegram or Instagram."></p><textarea id="in-text" data-p="Мәтінді осында қойыңыз|Вставьте текст сюда|Paste the text here"></textarea>
+<div class="row"><button class="btn g sm" data-paste="in-text" data-t="📋 Қою|📋 Вставить|📋 Paste"></button><button class="btn g sm mic" data-mic="in-text" data-t="🎤 Дауыс|🎤 Голос|🎤 Voice"></button><button class="btn g sm" data-clear="in-text" data-t="🧹 Тазалау|🧹 Очистить|🧹 Clear"></button></div></div>
+<div id="t-link" hidden><p class="mu" data-t="Сілтемені басып ашпаңыз, көшіріп қойыңыз.|Не открывайте ссылку, а скопируйте и вставьте сюда.|Don’t open the link. Copy and paste it here."></p><input type="text" id="in-link" placeholder="https://..." autocomplete="off"><p class="mu" style="margin-top:10px" data-t="Қосымша хабарлама (міндетті емес):|Сообщение вместе со ссылкой (необязательно):|Message that came with it (optional):"></p><textarea id="in-linkmsg" style="min-height:80px"></textarea>
+<div class="row"><button class="btn g sm" data-paste="in-link" data-t="📋 Қою|📋 Вставить|📋 Paste"></button><button class="btn g sm" data-clear="in-link" data-t="🧹 Тазалау|🧹 Очистить|🧹 Clear"></button></div></div>
+<div id="t-call" hidden><p class="mu" data-t="Қоңырауда не айтылғанын жазыңыз немесе дауыспен айтыңыз.|Запишите или продиктуйте, что говорили в звонке.|Type or dictate what was said on the call."></p><textarea id="in-call"></textarea>
+<div class="row"><button class="btn g sm mic" data-mic="in-call" data-t="🎤 Дауыс|🎤 Голос|🎤 Voice"></button><button class="btn g sm" data-paste="in-call" data-t="📋 Қою|📋 Вставить|📋 Paste"></button><button class="btn g sm" data-clear="in-call" data-t="🧹 Тазалау|🧹 Очистить|🧹 Clear"></button></div></div>
+<div class="row"><span class="mu" data-t="Мысал:|Пример:|Example:"></span><span id="exs"></span></div>
+<div class="row"><button class="btn" id="go" data-t="🛡️ Тексеру|🛡️ Проверить|🛡️ Scan"></button></div>
+<div class="note" data-t="Карта нөмірін, ЖСН, құпиясөз бен SMS-кодты енгізбеңіз.|Не вводите номер карты, ИИН, пароли и SMS-коды.|Don’t enter card numbers, ID numbers, passwords or SMS codes."></div></div>
+<div class="card" id="res" hidden></div>
+</section>
+
+<section class="view" id="v-chat">
+<h1 data-t="ЖИ-көмекші|ИИ-помощник|AI assistant"></h1>
+<p class="mu" data-t="Алаяқтық, банк қауіпсіздігі, телефон мен жеке деректер туралы кез келген сұрақ қойыңыз. Қай тілде жазсаңыз, сол тілде жауап береді.|Задавайте любые вопросы о мошенничестве, безопасности банка, телефона и данных. Отвечает на том языке, на котором вы пишете.|Ask anything about scams, banking, phone and data safety. It answers in the language you write in."></p>
+<div class="card"><div class="chat" id="chat"></div>
+<div class="row" id="cq"></div>
+<div class="row"><input type="text" id="c-in" style="flex:1;min-width:0" data-p="Сұрағыңызды жазыңыз|Напишите вопрос|Type your question"><button class="btn g mic" data-mic="c-in">🎤</button><button class="btn" id="c-go" data-t="Жіберу|Отправить|Send"></button></div>
+<div class="row"><button class="btn g sm" id="c-new" data-t="🗑️ Жаңа сұхбат|🗑️ Новый чат|🗑️ New chat"></button></div></div>
+</section>
+
+<section class="view" id="v-sim">
+<h1 data-t="Алаяқ жаттықтырғышы|Тренажёр мошенничества|Scam simulator"></h1>
+<p class="mu" data-t="ЖИ алаяқ рөлін ойнайды, сіз жауап бересіз. Соңында жаттықтырушы қателеріңізді талдайды. Бұл — қауіпсіз ойын, нақты деректі жазбаңыз.|ИИ играет мошенника, вы отвечаете. В конце тренер разберёт ваши ошибки. Это безопасная игра, не вводите реальные данные.|The AI plays a scammer and you reply. At the end a coach reviews your mistakes. It’s a safe game, never type real data."></p>
+<div class="card"><select id="sc"></select>
+<div class="row"><button class="btn" id="sim-go" data-t="▶️ Бастау|▶️ Начать|▶️ Start"></button><button class="btn g" id="sim-ev" data-t="🏁 Нәтиже алу|🏁 Получить оценку|🏁 Get my score"></button></div>
+<div class="chat" id="schat"></div>
+<div class="row"><input type="text" id="s-in" style="flex:1;min-width:0" data-p="Жауабыңыз|Ваш ответ|Your reply"><button class="btn g mic" data-mic="s-in">🎤</button><button class="btn" id="s-go" data-t="Жіберу|Отправить|Send"></button></div></div>
+<div class="card" id="sres" hidden></div>
+</section>
+
+<section class="view" id="v-learn">
+<h1 data-t="Алаяқтық түрлері|Виды мошенничества|Types of scams"></h1>
+<div class="card"><input type="search" id="l-q" data-p="Іздеу: банк, инвестиция...|Поиск: банк, инвестиции...|Search: bank, investment..."><div class="row" id="l-f"></div></div>
+<div class="grid" id="l-grid"></div>
+<h2 style="margin-top:22px" data-t="Алаяқтықтың 6 белгісі|6 признаков обмана|6 red flags"></h2><div id="signs"></div>
+</section>
+
+<section class="view" id="v-quiz"><h1 data-t="Білімді сына|Проверь себя|Test yourself"></h1><div class="card" id="q-box"></div><p class="mu" id="q-best"></p></section>
+
+<section class="view" id="v-history">
+<h1 data-t="Тексеру тарихы|История проверок|Scan history"></h1>
+<div class="card"><input type="search" id="h-q" data-p="Тарихтан іздеу|Поиск по истории|Search history"><div class="row" id="h-f"></div>
+<div class="row"><button class="btn g sm" id="h-copy" data-t="📋 Көшіру|📋 Копировать|📋 Copy all"></button><button class="btn dg sm" id="h-clr" data-t="🗑️ Тазалау|🗑️ Очистить|🗑️ Clear"></button></div></div>
+<div class="card" id="h-list"></div>
+</section>
+
+<section class="view" id="v-help">
+<h1 data-t="Алаяқ жазса не істеу керек|Что делать, если вас обманули|What to do if you’re targeted"></h1>
+<div class="grid">
+<div class="card"><h3 data-t="🚨 Шұғыл нөмірлер|🚨 Экстренные номера|🚨 Emergency numbers"></h3><p data-t="Полиция: <b>102</b><br>Құтқару қызметі: <b>112</b>|Полиция: <b>102</b><br>Служба спасения: <b>112</b>|Police: <b>102</b><br>Rescue service: <b>112</b>"></p><p class="mu" data-t="Банкке тек картаның артындағы ресми нөмірмен қоңырау шалыңыз.|Звоните в банк только по официальному номеру на карте.|Call your bank only on the official number on your card."></p></div>
+<div class="card"><h3 data-t="📌 Алғашқы қадамдар|📌 Первые шаги|📌 First steps"></h3><ol style="padding-left:20px;margin:0" data-t="<li>Жауап бермеңіз, ақша аудармаңыз.</li><li>Нөмірді бұғаттаңыз.</li><li>Скриншот сақтаңыз.</li><li>Банкке ресми нөмірмен шалыңыз.</li><li>102-ге хабарлаңыз.</li>|<li>Не отвечайте, не переводите деньги.</li><li>Заблокируйте номер.</li><li>Сохраните скриншот.</li><li>Позвоните в банк по официальному номеру.</li><li>Сообщите в полицию: 102.</li>|<li>Don’t reply or send money.</li><li>Block the number.</li><li>Save a screenshot.</li><li>Call your bank on its official number.</li><li>Report to police: 102.</li>"></ol></div></div>
+<div class="card"><h3 data-t="Қате жібердім десеңіз|Если уже ошиблись|If you already slipped"></h3><div id="ck"></div><div class="row"><button class="btn g sm" id="ck-r" data-t="Қайта бастау|Сначала|Reset"></button><button class="btn sm" id="ck-ai" data-t="💬 ЖИ-мен кеңесу|💬 Спросить ИИ|💬 Ask the AI"></button></div></div>
+<div class="card"><h3 data-t="Жақындарыңызды ескертіңіз|Предупредите близких|Warn your family"></h3><button class="btn" id="warn" data-t="📤 Ескертуді бөлісу|📤 Отправить предупреждение|📤 Share a warning"></button></div>
+</section>
+
+<section class="view" id="v-about">
+<h1 data-t="Жоба туралы|О проекте|About the project"></h1>
+<div class="card"><h3 data-t="Мақсаты|Цель|Mission"></h3><p data-t="Қорған — қазақша «қамал». Жобаның мақсаты — әсіресе ата-әже мен жастардың алаяқтыққа ілінбеуіне көмектесу: тез тексеру, түсінікті түсіндіру және жаттығу.|«Қорған» по-казахски — «крепость». Цель проекта — помочь людям, особенно пожилым и молодым, не попасться на уловки мошенников: быстро проверить, понятно объяснить и потренировать.|“Qorgan” means “fortress” in Kazakh. The goal is to help people, especially seniors and young users, avoid scams: check fast, explain clearly and practise."></p>
+<h3 data-t="ЖИ қалай қолданылады|Как используется ИИ|How AI is used"></h3><ul data-t="<li>Хабарлама мағынасын талдап, алаяқтық түрін анықтайды.</li><li>Тәуекелді бағалап, нақты қадамдар мен жауап үлгісін жазады.</li><li>Көмекші ретінде еркін сұхбат жүргізеді.</li><li>Алаяқ рөлін ойнап, жаттықтырады және бағалайды.</li>|<li>Разбирает смысл сообщения и определяет тип обмана.</li><li>Оценивает риск, пишет шаги и образец ответа.</li><li>Ведёт свободный диалог как помощник.</li><li>Играет мошенника, тренирует и оценивает.</li>|<li>Reads the meaning of a message and names the scam type.</li><li>Rates risk and writes steps and a sample reply.</li><li>Chats freely as an assistant.</li><li>Plays a scammer, trains and scores you.</li>"></ul>
+<h3 data-t="Шектеулер|Ограничения|Limits"></h3><p data-t="ЖИ қателесуі мүмкін, нәтиже — кеңес. Күмәнді жағдайда банкке ресми нөмірмен хабарласыңыз. Сұраныстарыңыз ЖИ-ге талдау үшін жіберіледі, ал тарих тек осы браузерде сақталады.|ИИ может ошибаться, результат — совет. При сомнениях звоните в банк по официальному номеру. Запросы отправляются ИИ для анализа, а история хранится только в этом браузере.|AI can be wrong, so treat results as advice. When in doubt call your bank on its official number. Your requests go to the AI for analysis; history stays only in this browser."></p>
+<button class="btn dg" id="wipe" data-t="Барлық деректі өшіру|Стереть все данные|Erase all data"></button></div>
+</section>
 </main>
-<footer class="site"><div class="w">
-  <div class="cols">
-    <div><b style="font-size:18px">Qorgan AI</b><p style="margin:6px 0 0">Қазақстандықтарды телефон және интернет алаяқтарынан қорғауға көмектесетін жасанды интеллект көмекшісі. Команда Nova, АЖиОЗ 25-13.</p></div>
-    <div><b>Беттер</b><a href="/check.html">Тексеру</a><a href="/chat.html">ЖИ-чат</a><a href="/news.html">Жаңалықтар</a><a href="/learn.html">Үйрен</a></div>
-    <div><b>Көмек</b><a href="/help.html">Алданып қалсам?</a><a href="/help.html#phones">Сенім телефондары</a><a href="/about.html">Жоба туралы</a></div>
-  </div>
-  <div class="small">Ескерту: ЖИ талдауы кеңес беру сипатында және қателесуі мүмкін. Күмәнді жағдайда банктің ресми нөміріне өзіңіз хабарласыңыз. Тексеру тарихы мен санауыштар тек сіздің құрылғыңызда сақталады.</div>
-</div></footer>
-<script src="/js/common.js"></script>
-<script src="/js/home.js"></script>
-</body></html>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mb"><h2 id="m-t"></h2><div id="m-b"></div><div class="row" id="m-a" style="justify-content:flex-end"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+function ld(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var LI=ld("qa_lang",null);if(LI==null){var nl=(navigator.language||"").slice(0,2);LI=nl==="ru"?1:0}
+var LN=["Kazakh","Russian","English"],LC=["kk-KZ","ru-RU","en-US"];
+function t(s){var p=String(s).split("|");return p[LI]||p[0]}
+var tt;function toast(m){var e=$("#toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){e.classList.remove("on")},2600)}
+function copy(txt,ok){function f(){var a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand("copy");toast(ok||t("Көшірілді|Скопировано|Copied"))}catch(e){toast(t("Көшіру мүмкін болмады|Не удалось скопировать|Copy failed"))}a.remove()}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast(ok||t("Көшірілді|Скопировано|Copied"))},f)}else f()}
+function speak(x){if(!window.speechSynthesis){toast(t("Дыбыстау қолжетімсіз|Озвучка недоступна|Speech unavailable"));return}speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(x);u.lang=LC[LI];speechSynthesis.speak(u)}
+function share(x){if(navigator.share){navigator.share({text:x}).catch(function(){})}else copy(x)}
+function modal(ti,b,acts){$("#m-t").textContent=ti;$("#m-b").innerHTML=b;var a=$("#m-a");a.innerHTML="";(acts||[{l:t("Жабу|Закрыть|Close")}]).forEach(function(x){var e=document.createElement("button");e.className="btn "+(x.c||"g");e.textContent=x.l;e.onclick=function(){$("#modal").classList.remove("on");if(x.f)x.f()};a.appendChild(e)});$("#modal").classList.add("on")}
+$("#modal").addEventListener("click",function(e){if(e.target.id==="modal")e.target.classList.remove("on")});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){$("#modal").classList.remove("on");closeMenu()}});
+/* theme */
+var th=ld("qa_theme",null)||(matchMedia("(prefers-color-scheme:light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",th);
+$$("[data-theme-btn]").forEach(function(b){b.onclick=function(){th=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",th);sv("qa_theme",th)}});
+/* AI */
+var SMP=true,DIC=null,AIOFF=false;
+var SP=Promise.resolve(true);
+function stat(){$("#aist").textContent=AIOFF?t("⚠️ ЖИ өшірулі|⚠️ ИИ отключён|⚠️ AI off"):SMP?t("🟢 ЖИ дайын|🟢 ИИ готов|🟢 AI ready"):t("⏳ ЖИ қосылуда...|⏳ ИИ подключается...|⏳ AI connecting...")}
+async function api(payload){payload.lang=["kk","ru","en"][LI];var r;try{r=await fetch("/api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})}catch(e){throw{code:"na"}}if(r.status===429)throw{code:"rate_limited"};if(!r.ok)throw{code:"na"};try{return await r.json()}catch(e){throw{code:"bad"}}}
+function errMsg(e){var c=e&&e.code;if(c==="not_granted")return t("ЖИ-ге рұқсат берілмеді. Қайта жүктеп, рұқсат беріңіз.|Доступ к ИИ не разрешён. Перезагрузите страницу и разрешите.|AI access wasn’t granted. Reload the page and allow it.");if(c==="rate_limited")return t("Сұраныс тым жиі. Біраз күтіп, қайталаңыз.|Слишком много запросов. Подождите и повторите.|Too many requests. Wait a bit and retry.");if(c==="na")return t("ЖИ қазір қолжетімсіз. Ережелер бойынша тексеру және «Көмек алу» бөлімі жұмыс істейді.|ИИ сейчас недоступен. Проверка по правилам и раздел «Помощь» работают.|AI is unavailable now. Rule-based scan and the Help section still work.");return t("ЖИ жауап бере алмады. Қайталап көріңіз.|ИИ не смог ответить. Попробуйте ещё раз.|The AI couldn’t answer. Please try again.")}
+/* nav & lang */
+function closeMenu(){$("#side").classList.remove("on");$("#scrim").classList.remove("on")}
+$("#burger").onclick=function(){$("#side").classList.add("on");$("#scrim").classList.add("on")};$("#scrim").onclick=closeMenu;
+var views=["home","scan","chat","sim","learn","quiz","history","help","about"];
+function show(v){if(views.indexOf(v)<0)v="home";$$(".view").forEach(function(e){e.classList.toggle("on",e.id==="v-"+v)});$$(".nb[data-v]").forEach(function(b){b.classList.toggle("on",b.dataset.v===v)});closeMenu();if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);window.scrollTo({top:0});if(v==="home")renderHome();if(v==="history")renderHist();if(v==="quiz"&&!qrun)quizStart()}
+$$(".nb[data-v]").forEach(function(b){b.onclick=function(){show(b.dataset.v)}});$$("[data-go]").forEach(function(b){b.onclick=function(){show(b.dataset.go)}});
+window.addEventListener("hashchange",function(){show(location.hash.slice(1))});
+function applyLang(){document.documentElement.lang=["kk","ru","en"][LI];$$("[data-t]").forEach(function(e){e.innerHTML=t(e.dataset.t)});$$("[data-p]").forEach(function(e){e.placeholder=t(e.dataset.p)});
+$$("[data-lg]").forEach(function(h){h.innerHTML="";["KK","RU","EN"].forEach(function(n,i){var b=document.createElement("button");b.textContent=n;b.className=i===LI?"on":"";b.onclick=function(){LI=i;sv("qa_lang",i);applyLang()};h.appendChild(b)})});
+stat();renderHome();renderLearn();renderCk();renderFaq();renderEx();renderChips();renderSc();if(qrun)quizShow();if($("#v-history").classList.contains("on"))renderHist();tip(true);if(!cht.h.length)cht.greet()}
+/* tabs, clear, paste, mic */
+var mode="text";
+$$(".tab").forEach(function(b){b.onclick=function(){mode=b.dataset.tb;$$(".tab").forEach(function(x){x.classList.toggle("on",x===b)});["text","link","call"].forEach(function(k){$("#t-"+k).hidden=k!==mode});$("#res").hidden=true}});
+$$("[data-clear]").forEach(function(b){b.onclick=function(){$("#"+b.dataset.clear).value="";if(b.dataset.clear==="in-link")$("#in-linkmsg").value=""}});
+$$("[data-paste]").forEach(function(b){b.onclick=function(){if(navigator.clipboard&&navigator.clipboard.readText){navigator.clipboard.readText().then(function(x){$("#"+b.dataset.paste).value=x},function(){toast(t("Рұқсат жоқ. Қолмен қойыңыз|Нет доступа. Вставьте вручную|No access. Paste manually"))})}else toast(t("Қолмен қойыңыз|Вставьте вручную|Paste manually"))}});
+var mt=null,mb=null,ml=false,rec=null;
+$$("[data-mic]").forEach(function(b){b.onclick=function(){mt=$("#"+b.dataset.mic);mb=b;if(ml&&DIC){DIC.stop();return}if(DIC){DIC.start().catch(function(){toast(t("Микрофон қолжетімсіз|Микрофон недоступен|Microphone unavailable"))});return}
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast(t("Браузер дауыс енгізуді қолдамайды|Браузер не поддерживает голосовой ввод|Voice input isn’t supported"));return}
+if(rec){rec.stop();return}rec=new SR();rec.lang=LC[LI];rec.continuous=true;rec.onresult=function(e){var s="";for(var i=e.resultIndex;i<e.results.length;i++)s+=e.results[i][0].transcript+" ";mt.value+=s};rec.onend=function(){rec=null;b.classList.remove("on")};rec.onerror=function(){toast(t("Микрофон қолжетімсіз|Микрофон недоступен|Microphone unavailable"))};try{rec.start();b.classList.add("on")}catch(x){rec=null}}});
+/* examples */
+var EX=[["🏦 Банк|🏦 Банк|🏦 Bank","text","Құрметті клиент! Картаңыз бұғатталды. Банк қауіпсіздік қызметі. Дереу SMS-кодты айтыңыз, әйтпесе шот 24 сағатта жабылады.|Уважаемый клиент! Ваша карта заблокирована. Служба безопасности банка. Срочно назовите код из SMS, иначе счёт закроют через 24 часа.|Dear customer! Your card is blocked. Bank security team. Tell us the SMS code immediately or your account will be closed in 24 hours."],
+["📈 Инвестиция|📈 Инвестиции|📈 Investment","text","Кепілді пайда! 3 күнде 300% табыс. Крипто инвестиция, тек бүгін: t.me/profit_now|Гарантированная прибыль! 300% за 3 дня. Крипто-инвестиции, только сегодня: t.me/profit_now|Guaranteed profit! 300% in 3 days. Crypto investment, today only: t.me/profit_now"],
+["✅ Қарапайым|✅ Обычное|✅ Normal","text","Сәлем! Ертең сағат 15:00-де кездесеміз, құжаттарды алып кел.|Привет! Завтра в 15:00 встречаемся, возьми документы.|Hi! See you tomorrow at 3 pm, bring the documents."],
+["🔗 Сілтеме|🔗 Ссылка|🔗 Link","link","http://kaspi-bonus-login.top/pay?id=1","Сізге бонус түсті! Басып алыңыз.|Вам начислен бонус! Нажмите, чтобы получить.|You got a bonus! Click to claim it."],
+["☎️ Полиция|☎️ Полиция|☎️ Police","call","Сәлеметсіз бе, мен полиция тергеушісімін. Сіздің атыңызға несие рәсімделді. Ақшаны қауіпсіз шотқа аударыңыз да, ешкімге айтпаңыз.|Здравствуйте, я следователь полиции. На вас оформлен кредит. Переведите деньги на безопасный счёт и никому не говорите.|Hello, I’m a police investigator. A loan was taken in your name. Transfer the money to a safe account and tell no one."]];
+function renderEx(){var h=$("#exs");h.innerHTML="";EX.forEach(function(e,i){var b=document.createElement("button");b.className="chip";b.textContent=t(e[0]);b.onclick=function(){var tb=$$(".tab").filter(function(x){return x.dataset.tb===e[1]})[0];tb.click();if(e[1]==="link"){$("#in-link").value=e[2];$("#in-linkmsg").value=t(e[3])}else $("#in-"+e[1]).value=t(e[2])};h.appendChild(b);h.appendChild(document.createTextNode(" "))})}
+/* rules */
+var R=[[/(смс|sms)[\s-]*(код|code)|кодты?\s*(айт|жібер|бер)|код\s+из\s+(смс|sms)|назов\w+\s+код|одноразов|tell\s+\w+\s+(the\s+)?code|verification code/i,30,"SMS-код сұралып тұр — нағыз банк сұрамайды|Просят SMS-код — настоящий банк не просит|Asks for an SMS code — a real bank never does"],
+[/қауіпсіздік қызметі|банк қызметкері|полиция|прокуратур|тергеуші|следовател|служба безопасности|сотрудник банка|police|investigator|bank security/i,20,"Банк не мемлекеттік орган атынан сөйлеу|Представляются банком или властями|Poses as a bank or authority"],
+[/дереу|шұғыл|бұғатталд|жабылады|срочно|немедленно|заблокирован|\d+\s*(сағат|час|hour|минут|minute)|immediately|urgent|blocked/i,15,"Асықтыру мен қорқыту|Спешка и давление|Urgency and pressure"],
+[/қауіпсіз шот|безопасн\w+ счет|резервн\w+ счет|ақшаны аудар|аударыңыз|переведите|safe account|transfer the money/i,30,"«Қауіпсіз шотқа» аударым талабы|Требуют перевод на «безопасный счёт»|Demands a transfer to a “safe account”"],
+[/\d{2,}\s*%|кепілді|кепілдік|инвестиц|трейдинг|крипто|гарантирован|guaranteed|crypto|investment/i,25,"Оңай табыс уәдесі|Обещание лёгкого дохода|Promise of easy profit"],
+[/ұтып алдың|жүлде|сыйлық|бонус|өтемақы|выиграли|приз|компенсаци|you won|prize|bonus|claim/i,22,"Жалған сыйлық не бонус|Ложный приз или бонус|Fake prize or bonus"],
+[/жсн|иин|карта нөмір|cvv|cvc|құпиясөз|пароль|номер карты|password|card number/i,25,"Жеке деректер сұралып тұр|Запрашивают личные данные|Asks for personal data"],
+[/несие|кредит|займ|loan/i,15,"Сіздің атыңызға несие туралы|Кредит на ваше имя|A loan in your name"],
+[/ешкімге айтпа|никому не говор|құпия сақта|tell no one|don’t tell|do not tell/i,20,"«Ешкімге айтпаңыз» талабы|Требование «никому не говорить»|“Tell no one” demand"],
+[/https?:\/\/|bit\.ly|t\.me|tinyurl|www\./i,15,"Мәтінде сілтеме бар|В тексте есть ссылка|Contains a link"],
+[/үйден жұмыс|удаленн|лайк|work from home|easy job/i,15,"Күмәнді жұмыс ұсынысы|Сомнительная подработка|Suspicious job offer"]];
+var SHORT=["bit.ly","tinyurl.com","t.me","cutt.ly","is.gd","goo.gl","ow.ly","clck.ru","rb.gy"],BADT=["xyz","top","click","icu","live","site","online","shop","club","buzz","cfd","vip"];
+var BR={kaspi:["kaspi.kz"],halyk:["halykbank.kz","homebank.kz"],homebank:["homebank.kz"],jusan:["jusan.kz"],egov:["egov.kz"],forte:["forte.kz","fortebank.com"],post:["post.kz"],bcc:["bcc.kz"]};
+function linkRules(u){var o=[],h;try{h=new URL(/^[a-z]+:\/\//i.test(u)?u:"https://"+u)}catch(e){return[{w:20,t:t("Сілтеме форматы қате|Некорректный формат ссылки|Malformed link")}]}
+var host=h.hostname.toLowerCase(),tld=host.split(".").pop();
+if(h.protocol==="http:")o.push({w:15,t:t("Қорғалмаған http байланыс|Небезопасное http-соединение|Insecure http connection")});
+if(SHORT.indexOf(host)>-1)o.push({w:25,t:t("Қысқартылған сілтеме|Сокращённая ссылка|Shortened link")});
+if(/^\d+\.\d+\.\d+\.\d+$/.test(host))o.push({w:30,t:t("Домен орнына IP|IP вместо домена|IP address instead of a domain")});
+if(host.indexOf("xn--")>-1)o.push({w:25,t:t("Ұқсас әріптер (punycode)|Похожие символы (punycode)|Look-alike characters (punycode)")});
+if(BADT.indexOf(tld)>-1)o.push({w:20,t:t("Күмәнді домен аймағы|Подозрительная доменная зона|Suspicious domain zone")+" (."+tld+")"});
+if((host.match(/-/g)||[]).length>=2)o.push({w:15,t:t("Доменде сызықша көп|Много дефисов в домене|Many hyphens in the domain")});
+Object.keys(BR).forEach(function(k){if(host.indexOf(k)>-1&&!BR[k].some(function(x){return host===x||host.slice(-x.length-1)==="."+x}))o.push({w:35,t:t("Ресми емес доменде «"+k+"» атауы. Ресми: |Название «"+k+"» на неофициальном домене. Официальный: |“"+k+"” on an unofficial domain. Official: ")+BR[k][0]})});
+if(u.indexOf("@")>-1)o.push({w:20,t:t("Сілтемеде @ бар|В ссылке есть @|“@” inside the link")});if(u.length>90)o.push({w:10,t:t("Тым ұзын сілтеме|Слишком длинная ссылка|Very long link")});return o}
+var RK={ok:0,wa:1,bd:2},LV={ok:["Қауіпсіз көрінеді|Выглядит безопасно|Looks safe","lv-ok"],wa:["Күмәнді|Подозрительно|Suspicious","lv-wa"],bd:["Қауіпті!|Опасно!|Dangerous!","lv-bd"]};
+var ACT={bd:["Жауап бермеңіз, ақша аудармаңыз, код айтпаңыз.|Не отвечайте, не переводите деньги, не называйте коды.|Don’t reply, send money or share codes.","Банкке картаның артындағы ресми нөмірмен шалыңыз.|Позвоните в банк по номеру на карте.|Call your bank on the number on your card.","Нөмірді бұғаттап, скриншот сақтаңыз, 102-ге хабарлаңыз.|Заблокируйте номер, сохраните скриншот, сообщите в 102.|Block the number, keep a screenshot, report to 102."],wa:["Сілтемені баспаңыз, деректі енгізбеңіз.|Не открывайте ссылку, не вводите данные.|Don’t click or enter any data.","Жіберушіні басқа арнамен тексеріңіз.|Проверьте отправителя другим способом.|Verify the sender another way."],ok:["Айқын қауіп белгісі жоқ, бірақ 100% кепіл емес.|Явных признаков нет, но это не гарантия.|No clear red flags, but this isn’t a guarantee.","Ақша не код сұралса, қайта тексеріңіз.|Если попросят деньги или код — проверьте снова.|If money or a code is requested, check again."]};
+function lvOf(s){return s>=55?"bd":s>=25?"wa":"ok"}
+function ring(s,c){return'<svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--ln)" stroke-width="9"/><circle id="rg" cx="50" cy="50" r="44" fill="none" stroke="'+c+'" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 277" transform="rotate(-90 50 50)" style="transition:stroke-dasharray .9s"/><text x="50" y="58" text-anchor="middle" font-size="26" font-weight="700" fill="currentColor">'+s+'</text></svg>'}
+function warnText(r){return"⚠️ Qorgan AI ("+t(LV[r.lv][0])+", "+r.score+"/100): "+(r.type?r.type+". ":"")+r.flags.slice(0,3).map(function(f){return f.t}).join("; ")+". "+t("Код айтпаңыз, ақша аудармаңыз, банкке ресми нөмірмен шалыңыз.|Не называйте коды, не переводите деньги, звоните в банк по официальному номеру.|Don’t share codes or send money; call your bank on its official number.")}
+function renderRes(r,busy){var el=$("#res"),col={ok:"var(--ok)",wa:"var(--wa)",bd:"var(--bd)"}[r.lv];el.hidden=false;
+el.innerHTML='<div class="row" style="gap:16px;flex-wrap:nowrap">'+ring(r.score,col)+'<div><h2 class="'+LV[r.lv][1]+'" style="margin:0">'+esc(t(LV[r.lv][0]))+'</h2>'+(r.type?'<span class="bk ac">'+esc(r.type)+'</span> ':'')+'<span class="bk '+(r.ai?"ok":"wa")+'">'+(r.ai?"🤖 AI + "+t("ережелер|правила|rules"):"📏 "+t("тек ережелер|только правила|rules only"))+'</span></div></div>'+
+(busy?'<p class="mu">⏳ '+t("ЖИ мағынасын талдап жатыр...|ИИ разбирает смысл...|AI is reading the meaning...")+'</p>':"")+(r.sum?'<p>'+esc(r.sum)+'</p>':"")+
+'<h3>🔎 '+t("Дәлелдер|Доводы|Evidence")+'</h3>'+(r.flags.length?'<ul class="ev">'+r.flags.map(function(f){return'<li class="'+(f.w>=25?"h":"")+'"><b>'+esc(f.t)+'</b>'+esc(f.d||"")+'</li>'}).join("")+'</ul>':'<p class="mu">'+t("Қауіп белгісі табылмады.|Признаков не найдено.|No red flags found.")+'</p>')+
+'<h3>✅ '+t("Не істеу керек|Что делать|What to do")+'</h3><ul>'+r.acts.map(function(a){return"<li>"+esc(a)+"</li>"}).join("")+'</ul>'+
+(r.reply?'<h3>✍️ '+t("Жауап үлгісі|Образец ответа|Sample reply")+'</h3><div class="note">'+esc(r.reply)+'</div>':"")+
+'<div class="row"><button class="btn sm" id="r-c">📤 '+t("Ескертуді көшіру|Копировать предупреждение|Copy warning")+'</button><button class="btn g sm" id="r-s">↗ '+t("Бөлісу|Поделиться|Share")+'</button><button class="btn g sm" id="r-v">🔊 '+t("Тыңдау|Озвучить|Listen")+'</button><button class="btn g sm" id="r-a">💬 '+t("ЖИ-ден сұрау|Спросить ИИ|Ask the AI")+'</button></div>';
+setTimeout(function(){var g=$("#rg");if(g)g.setAttribute("stroke-dasharray",(r.score*2.77)+" 277")},40);
+var w=warnText(r);$("#r-c").onclick=function(){copy(w)};$("#r-s").onclick=function(){share(w)};$("#r-v").onclick=function(){speak((r.sum||"")+" "+r.acts.join(". "))};
+$("#r-a").onclick=function(){show("chat");cht.ask(t("Мен мынадай хабарлама алдым: |Я получил такое сообщение: |I received this message: ")+"«"+r.src.slice(0,500)+"». "+t("Қауіпті ме, не істеуім керек?|Это опасно? Что мне делать?|Is it dangerous? What should I do?"))};el.scrollIntoView({behavior:"smooth",block:"nearest"})}
+var scanning=false;
+$("#go").onclick=async function(){if(scanning)return;var src,flags=[],body;
+if(mode==="link"){src=$("#in-link").value.trim();var msg=$("#in-linkmsg").value.trim();if(!src){toast(t("Алдымен сілтемені қойыңыз|Сначала вставьте ссылку|Paste a link first"));return}body=msg;flags=linkRules(src).map(function(x){return{t:x.t,w:x.w}})}
+else{src=(mode==="text"?$("#in-text"):$("#in-call")).value.trim();if(src.length<5){toast(t("Мәтін тым қысқа|Текст слишком короткий|Text is too short"));return}body=src}
+R.forEach(function(r){if(r[0].test(body))flags.push({t:t(r[2]),w:r[1]})});
+var sc=Math.min(100,flags.reduce(function(a,f){return a+f.w},0));if(flags.length>=3)sc=Math.min(100,sc+10);
+var r={score:sc,lv:lvOf(sc),type:"",sum:"",flags:flags.slice(),acts:ACT[lvOf(sc)].map(t),reply:"",ai:false,src:src,mode:mode,ts:Date.now(),id:Date.now()};
+scanning=true;$("#go").disabled=true;renderRes(r,true);
+try{var j=await api({mode:"scan",kind:mode,text:src+(body&&mode==="link"?"\n\nMessage: "+body:""),pre:(flags.map(function(f){return f.t}).join("; ")||"nothing")+" (pre-score "+sc+"/100)"});var s2=Math.max(0,Math.min(100,Math.round((+j.score||0)*.75+sc*.25)));var lm={safe:"ok",suspicious:"wa",danger:"bd"}[j.level]||"ok";var lv=RK[lm]>RK[lvOf(s2)]?lm:lvOf(s2);
+if(lv==="bd"&&s2<55)s2=55;if(lv==="wa"&&s2<25)s2=25;
+var af=(j.flags||[]).slice(0,5).map(function(f){return{t:String(f.title||""),d:String(f.why||""),w:25}});
+r.ai=true;r.score=s2;r.lv=lv;r.type=String(j.type||"");r.sum=String(j.summary||"");r.flags=af.length?af:flags;r.acts=(j.actions&&j.actions.length?j.actions.slice(0,5).map(String):r.acts);r.reply=String(j.reply||"")}
+catch(e){r.sum=errMsg(e)}
+var h=ld("qa_hist",[]);h.unshift(r);sv("qa_hist",h.slice(0,100));renderRes(r,false);scanning=false;$("#go").disabled=false};
+/* chat engine */
+function mkChat(boxId,mode,scnFn){var box=$(boxId),h=[],busy=false;
+function add(role,x){var d=document.createElement("div");d.className="m "+(role==="user"?"u":"a");d.textContent=x;box.appendChild(d);box.scrollTop=box.scrollHeight;return d}
+function deco(b){var a=document.createElement("div");a.className="ma";[["📋",function(){copy(b.firstChild.textContent)}],["🔊",function(){speak(b.firstChild.textContent)}]].forEach(function(x){var q=document.createElement("button");q.textContent=x[0];q.onclick=x[1];a.appendChild(q)});b.appendChild(a)}
+async function ask(x,hidden){if(busy)return;busy=true;if(!hidden)add("user",x);h.push({r:"user",c:x});var b=add("ai","●●●");b.classList.add("ty");
+try{var r=await api({mode:mode,scn:scnFn?scnFn():0,messages:h.slice(-14).map(function(m){return{r:m.r,c:m.c}})});var tx=String(r.answer||"").replace(/\s*\[END\]\s*$/i,"").trim();h.push({r:"ai",c:tx});b.classList.remove("ty");var s=document.createElement("span");s.textContent=tx;b.textContent="";b.appendChild(s);deco(b)}
+catch(e){b.textContent=errMsg(e);b.classList.remove("ty");h.pop()}busy=false;box.scrollTop=box.scrollHeight}
+return{h:h,box:box,add:add,ask:ask,busy:function(){return busy},reset:function(){h.length=0;box.innerHTML=""}}}
+var cht=mkChat("#chat","chat");
+cht.greet=function(){cht.box.innerHTML="";cht.add("ai",t("Сәлем! Мен Qorgan AI көмекшісімін. Күмәнді хабарлама, қоңырау немесе қауіпсіздік туралы сұрағыңызды жазыңыз.|Здравствуйте! Я помощник Qorgan AI. Спросите про подозрительное сообщение, звонок или безопасность.|Hi! I’m the Qorgan AI assistant. Ask about a suspicious message, call or staying safe."))};
+var QP=["Қорқытса не істеймін?|Что делать, если угрожают?|What if they threaten me?","Кодты айтып қойдым|Я назвал код из SMS|I shared my SMS code","Қайда шағымданамын?|Куда жаловаться?|Where do I report it?","Анама қалай түсіндірем?|Как объяснить маме?|How do I explain this to my mom?"];
+function renderChips(){var h=$("#cq");h.innerHTML="";QP.forEach(function(q){var b=document.createElement("button");b.className="chip";b.textContent=t(q);b.onclick=function(){cht.ask(t(q))};h.appendChild(b)})}
+function send(){var v=$("#c-in").value.trim();if(!v)return;$("#c-in").value="";cht.ask(v)}
+$("#c-go").onclick=send;$("#c-in").onkeydown=function(e){if(e.key==="Enter")send()};$("#c-new").onclick=function(){cht.reset();cht.greet()};
+/* simulator */
+var SCN=[["Банк қызметкері|Сотрудник банка|Bank officer","a bank security officer saying the user's card is being used fraudulently and asking for the SMS code"],["Полиция тергеушісі|Следователь полиции|Police investigator","a police investigator claiming a loan was taken in the user's name and pushing a transfer to a 'safe account'"],["Жалған инвестор|Фальшивый инвестор|Fake investor","a crypto trading 'manager' promising 300% profit and asking for a first deposit"],["Ұтыс не жеткізу|Приз или доставка|Prize or delivery","a delivery/prize operator asking the user to pay a small fee on a link to receive a parcel or prize"],["Туысы қиындықта|Родственник в беде|Relative in trouble","a person pretending to be the user's relative who had an accident and urgently needs money"]];
+function renderSc(){var s=$("#sc"),v=s.value||0;s.innerHTML="";SCN.forEach(function(c,i){var o=document.createElement("option");o.value=i;o.textContent=t(c[0]);s.appendChild(o)});s.value=v}
+var sim=mkChat("#schat","sim",function(){return $("#sc").value});
+$("#sim-go").onclick=function(){sim.reset();$("#sres").hidden=true;sim.ask("Begin the role-play with your first message.",true)};
+function ssend(){var v=$("#s-in").value.trim();if(!v)return;if(!sim.h.length){toast(t("Алдымен «Бастау» басыңыз|Сначала нажмите «Начать»|Press Start first"));return}$("#s-in").value="";sim.ask(v)}
+$("#s-go").onclick=ssend;$("#s-in").onkeydown=function(e){if(e.key==="Enter")ssend()};
+$("#sim-ev").onclick=async function(){if(sim.h.length<3){toast(t("Алдымен сөйлесіп көріңіз|Сначала поговорите|Chat a bit first"));return}var b=$("#sres");b.hidden=false;b.innerHTML="<p>⏳ …</p>";
+try{var r=await api({mode:"coach",scn:$("#sc").value,messages:sim.h.slice(1).map(function(m){return{r:m.r,c:m.c}})});b.innerHTML="<h3>🏁 "+t("Жаттықтырушы бағасы|Оценка тренера|Coach’s review")+"</h3>";var d=document.createElement("div");d.style.whiteSpace="pre-wrap";d.textContent=String(r.answer||"");b.appendChild(d)}catch(e){b.innerHTML="<p>"+esc(errMsg(e))+"</p>"}};
+/* home */
+var TIPS=["SMS-кодты банк қызметкері ешқашан сұрамайды.|Сотрудник банка никогда не просит код из SMS.|A bank employee never asks for your SMS code.","Белгісіз сілтемені баспай тұрып, мекенжайын тексеріңіз.|Прежде чем нажать на ссылку, проверьте адрес.|Check a link’s address before you click.","Асықтырса, тоқтап, жақыныңызбен кеңесіңіз.|Если торопят — остановитесь и посоветуйтесь с близкими.|If someone rushes you, stop and talk to family.","«Қауіпсіз шот» нағыз банкте жоқ.|«Безопасного счёта» в настоящем банке не существует.|A real bank has no “safe account”.","Қоңырауды үзіп, банкке өзіңіз шалыңыз.|Положите трубку и сами перезвоните в банк.|Hang up and call your bank yourself."];
+var ti=0;function tip(keep){if(!keep)ti++;$("#tip").textContent=t(TIPS[ti%TIPS.length])}$("#tipn").onclick=function(){tip()};
+function renderHome(){var h=ld("qa_hist",[]),c={ok:0,wa:0,bd:0};h.forEach(function(x){c[x.lv]++});var n=h.length;$("#s-all").textContent=n;$("#s-bd").textContent=c.bd;$("#s-wa").textContent=c.wa;$("#s-ok").textContent=c.ok;["bd","wa","ok"].forEach(function(k){$("#b-"+k).style.width=n?c[k]/n*100+"%":"0"});
+$("#s-note").textContent=n?t("Соңғы 100 тексеру бойынша.|По последним 100 проверкам.|Based on your last 100 scans."):t("Әзірге тексеру жоқ. «Тексеру» бөлімінен бастаңыз.|Проверок пока нет. Начните с раздела «Проверка».|No scans yet. Start in the Scan section.")}
+var FQ=[["ЖИ менің деректерімді қайда жібереді?|Куда ИИ отправляет мои данные?|Where does my data go?","Тексеру үшін енгізген мәтін ЖИ-ге талдауға жіберіледі. Тарих тек осы браузерде сақталады. Нақты карта деректерін енгізбеңіз.|Введённый текст отправляется ИИ на анализ. История хранится только в этом браузере. Не вводите реальные данные карты.|The text you enter is sent to the AI for analysis. History stays in this browser only. Never enter real card data."],["ЖИ қателесуі мүмкін бе?|Может ли ИИ ошибаться?|Can the AI be wrong?","Иә. Нәтиже — кеңес. Күмәнді болса, банкке ресми нөмірмен хабарласыңыз.|Да. Результат — это совет. При сомнениях звоните в банк по официальному номеру.|Yes. Results are advice. When unsure, call your bank on its official number."],["Ол тегін бе?|Это бесплатно?|Is it free?","Қосымша тегін, тіркелу керек емес.|Приложение бесплатное, регистрация не нужна.|The app is free and needs no sign-up."]];
+function renderFaq(){$("#faq").innerHTML=FQ.map(function(f){return"<details><summary>"+esc(t(f[0]))+"</summary><p style='margin:8px 0 0'>"+esc(t(f[1]))+"</p></details>"}).join("")}
+/* history */
+var hf="all",HF=[["all","Барлығы|Все|All"],["bd","Қауіпті|Опасные|Dangerous"],["wa","Күмәнді|Подозрительные|Suspicious"],["ok","Қауіпсіз|Безопасные|Safe"]];
+function chips(id,list,cur,fn){var h=$(id);h.innerHTML="";list.forEach(function(x){var b=document.createElement("button");b.className="chip"+(x[0]===cur()?" on":"");b.textContent=t(x[1]);b.onclick=function(){fn(x[0]);chips(id,list,cur,fn)};h.appendChild(b)})}
+function fmt(ts){var d=new Date(ts);return d.toLocaleDateString(LC[LI])+" "+d.toLocaleTimeString(LC[LI],{hour:"2-digit",minute:"2-digit"})}
+var TN=["text|link|call","Мәтін|Текст|Text","Сілтеме|Ссылка|Link","Қоңырау|Звонок|Call"];
+function tn(m){return{text:t(TN[1]),link:t(TN[2]),call:t(TN[3])}[m]||m}
+function renderHist(){chips("#h-f",HF,function(){return hf},function(v){hf=v;renderHist()});var q=$("#h-q").value.trim().toLowerCase(),all=ld("qa_hist",[]),h=all.filter(function(x){return(hf==="all"||x.lv===hf)&&(!q||x.src.toLowerCase().indexOf(q)>-1)});
+$("#h-list").innerHTML=h.length?h.map(function(x){return'<div class="hi"><div><span class="bk '+x.lv+'">'+esc(t(LV[x.lv][0]))+" · "+x.score+'</span> <span class="mu">'+tn(x.mode)+" · "+fmt(x.ts)+'</span><p>'+esc(x.src.slice(0,140))+'</p></div><div class="row" style="flex-shrink:0"><button class="btn g sm" data-o="'+x.id+'">'+t("Ашу|Открыть|Open")+'</button><button class="btn g sm" data-d="'+x.id+'" aria-label="Delete">🗑️</button></div></div>'}).join(""):'<p class="mu">'+t("Тізім бос. «Тексеру» бөлімінен бастаңыз.|Список пуст. Начните с раздела «Проверка».|Nothing here yet. Start in the Scan section.")+'</p>';
+$$("[data-o]").forEach(function(b){b.onclick=function(){var x=all.filter(function(y){return y.id==b.dataset.o})[0];modal(t(LV[x.lv][0])+" · "+x.score+"/100",(x.type?'<p><span class="bk ac">'+esc(x.type)+"</span></p>":"")+(x.sum?"<p>"+esc(x.sum)+"</p>":"")+'<p class="mu">'+esc(x.src.slice(0,300))+'</p><ul class="ev">'+x.flags.map(function(f){return"<li><b>"+esc(f.t)+"</b>"+esc(f.d||"")+"</li>"}).join("")+"</ul>",[{l:t("Көшіру|Копировать|Copy"),f:function(){copy(warnText(x))}},{l:t("Жабу|Закрыть|Close"),c:""}])}});
+$$("[data-d]").forEach(function(b){b.onclick=function(){sv("qa_hist",ld("qa_hist",[]).filter(function(y){return y.id!=b.dataset.d}));renderHist()}})}
+$("#h-q").oninput=renderHist;
+$("#h-copy").onclick=function(){var h=ld("qa_hist",[]);if(!h.length){toast(t("Тарих бос|История пуста|History is empty"));return}copy(h.map(function(x){return fmt(x.ts)+" | "+t(LV[x.lv][0])+" "+x.score+" | "+x.src.slice(0,100)}).join("\n"))};
+$("#h-clr").onclick=function(){if(!ld("qa_hist",[]).length){toast(t("Тарих бос|История пуста|History is empty"));return}modal(t("Тарихты тазалау?|Очистить историю?|Clear history?"),"<p>"+t("Барлық жазба өшеді.|Все записи будут удалены.|All entries will be deleted.")+"</p>",[{l:t("Бас тарту|Отмена|Cancel")},{l:t("Өшіру|Удалить|Delete"),c:"dg",f:function(){sv("qa_hist",[]);renderHist()}}])};
+/* learn */
+var SC=[["bank","Жалған банк қызметкері|Ложный сотрудник банка|Fake bank officer","«Картаңыз бұғатталды» деп шалып, SMS-код сұрайды.|Звонит о «блокировке карты» и просит код из SMS.|Calls about a “blocked card” and asks for the SMS code.","Қоңырауды үзіп, банкке ресми нөмірмен өзіңіз шалыңыз.|Положите трубку и сами позвоните в банк.|Hang up and call the bank yourself."],
+["bank","«Қауіпсіз шот»|«Безопасный счёт»|“Safe account”","Полиция не банк атынан ақшаны «сақтау үшін» аудартады.|От имени полиции или банка заставляют перевести деньги «для сохранности».|Posing as police or bank, they make you move money “to protect it”.","Ақша аудармаңыз. Мұндай талап тек алаяқтан келеді.|Не переводите. Так требуют только мошенники.|Never transfer. Only scammers demand this."],
+["money","Жалған инвестиция|Фальшивые инвестиции|Fake investment","«3 күнде 300%» деп уәде беріп, жарна сұрайды.|Обещают «300% за 3 дня» и просят взнос.|Promise “300% in 3 days” and ask for a deposit.","Лицензиясыз платформаға ақша салмаңыз.|Не вкладывайте в нелицензированные платформы.|Don’t invest in unlicensed platforms."],
+["data","Жалған ұтыс не жеткізу|Ложный приз или доставка|Fake prize or delivery","Сыйлық не сәлемдеме үшін сілтемеге кіріп, карта енгізуді сұрайды.|Просят перейти по ссылке и ввести карту ради приза или посылки.|Ask you to open a link and enter your card for a prize or parcel.","Сілтемені баспаңыз, деректі бермеңіз.|Не переходите, не вводите данные.|Don’t click or share data."],
+["work","Жалған жұмыс|Фальшивая подработка|Fake job","Оңай жұмыс ұсынып, алдын ала «төлем» сұрайды.|Предлагают лёгкую работу и просят предоплату.|Offer easy work and ask for an upfront fee.","Жұмыс беруші алдын ала ақша сұрамайды.|Работодатель не просит предоплату.|Real employers don’t ask for upfront money."],
+["data","Жақынының атынан сұрау|Просьба «от родственника»|“Relative” asking money","Аккаунт бұзып, «қарыз бер» деп жазады.|Взламывают аккаунт и пишут «одолжи денег».|Hack an account and write “lend me money”.","Қоңырау шалып, дауысын тікелей тексеріңіз.|Позвоните и проверьте голос напрямую.|Call and verify the voice directly."]];
+var CT=[["all","Барлығы|Все|All"],["bank","Банк|Банк|Bank"],["money","Ақша|Деньги|Money"],["data","Деректер|Данные|Data"],["work","Жұмыс|Работа|Work"]],lf="all";
+function renderLearn(){chips("#l-f",CT,function(){return lf},function(v){lf=v;renderLearn()});var q=$("#l-q").value.trim().toLowerCase(),L=SC.filter(function(s){return(lf==="all"||s[0]===lf)&&(!q||(t(s[1])+t(s[2])).toLowerCase().indexOf(q)>-1)});
+$("#l-grid").innerHTML=L.length?L.map(function(s){return'<div class="card"><h3>'+esc(t(s[1]))+'</h3><p class="mu">'+esc(t(s[2]))+'</p><button class="btn g sm" data-s="'+SC.indexOf(s)+'">'+t("Қалай қорғанамын?|Как защититься?|How to stay safe?")+'</button></div>'}).join(""):'<p class="mu">'+t("Ештеңе табылмады.|Ничего не найдено.|Nothing found.")+"</p>";
+$$("[data-s]").forEach(function(b){b.onclick=function(){var s=SC[b.dataset.s];modal(t(s[1]),"<p>"+esc(t(s[2]))+"</p><p><b>"+t("Не істеу керек:|Что делать:|What to do:")+"</b> "+esc(t(s[3]))+"</p>",[{l:t("ЖИ-ден сұрау|Спросить ИИ|Ask the AI"),c:"",f:function(){show("chat");cht.ask(t("«"+t(s[1])+"» туралы толығырақ айтыңызшы.|Расскажите подробнее: «"+t(s[1])+"».|Tell me more about: “"+t(s[1])+"”."))}},{l:t("Жабу|Закрыть|Close")}])}})}
+$("#l-q").oninput=renderLearn;
+var SG=[["🏦 Банк не полиция атынан сөйлеу|🏦 Говорят от имени банка или полиции|🏦 Pose as bank or police","Нағыз қызметкер код пен құпиясөз сұрамайды.|Настоящий сотрудник не просит код и пароль.|A real employee never asks for codes or passwords."],["⏰ Асықтыру мен қорқыту|⏰ Спешка и угрозы|⏰ Urgency and threats","«Дереу», «бұғатталады» деген сөздер қысым жасайды.|Слова «срочно», «заблокируют» давят на вас.|Words like “now” and “blocked” create pressure."],["💸 Оңай табыс уәдесі|💸 Лёгкий доход|💸 Easy money","Кепілді 300% пайда болмайды.|Гарантированных 300% не бывает.|Guaranteed 300% doesn’t exist."],["🔐 Код, карта, ЖСН сұрау|🔐 Код, карта, ИИН|🔐 Codes, card, ID asked","Бұл деректерді ешкімге айтпаңыз.|Никому не называйте эти данные.|Never share these details."],["🔗 Күмәнді сілтеме|🔗 Подозрительная ссылка|🔗 Odd link","Ресми емес домен, қысқартылған сілтеме (bit.ly, t.me).|Неофициальный домен, короткие ссылки (bit.ly, t.me).|Unofficial domain or short links (bit.ly, t.me)."],["🛡️ «Қауіпсіз шотқа аудар»|🛡️ «Переведи на безопасный счёт»|🛡️ “Move it to a safe account”","Нағыз банк мұны талап етпейді.|Настоящий банк этого не требует.|A real bank never demands this."]];
+/* quiz */
+var QZ=[["Банк қызметкері SMS-код сұрады. Не істейсіз?|Сотрудник банка просит код из SMS. Что делаете?|A “bank officer” asks for your SMS code. What do you do?",["Айтамын|Назову|Tell them","Үзіп, банкке өзім шаламын|Положу трубку и сам позвоню в банк|Hang up and call the bank myself","Жартысын айтамын|Назову половину|Give half"],1],["«3 күнде 300% кепілді табыс» — бұл...|«Гарантированные 300% за 3 дня» — это...|“Guaranteed 300% in 3 days” is...",["Мүмкіндік|Возможность|An opportunity","Алаяқтық белгісі|Признак обмана|A scam sign","Тек таныстарға|Только для своих|For friends only"],1],["«Бонус алыңыз» деген белгісіз сілтеме келді.|Пришла ссылка «получите бонус».|You get an unknown “claim your bonus” link.",["Басамын|Нажму|Click it","Достарға жіберемін|Перешлю друзьям|Forward it","Баспаймын, тексеремін|Не нажму, проверю|Don’t click, verify"],2],["«Қауіпсіз шотқа аудар» қайдан келеді?|Кто требует «безопасный счёт»?|Who demands a “safe account” transfer?",["Нағыз банк|Настоящий банк|A real bank","Алаяқ|Мошенник|A scammer","Полиция|Полиция|The police"],1],["Домен: kaspi-pay-login.top. Бұл...|Домен: kaspi-pay-login.top. Это...|Domain: kaspi-pay-login.top. It is...",["Ресми емес|Неофициальный|Unofficial","Ресми сайт|Официальный сайт|The official site","Дұрыс сілтеме|Нормальная ссылка|A safe link"],0]];
+var qi=0,qs=0,qrun=false;
+function quizStart(){qi=0;qs=0;qrun=true;quizShow()}
+function quizShow(){var b=$("#q-box"),best=ld("qa_best",null);$("#q-best").textContent=best!=null?t("Үздік: |Лучший результат: |Best: ")+best+"/"+QZ.length:"";
+if(qi>=QZ.length){if(best==null||qs>best)sv("qa_best",qs);qrun=false;b.innerHTML="<h2>"+qs+"/"+QZ.length+"</h2><p>"+(qs>=4?t("Тамаша! Алаяқтан қорғана аласыз.|Отлично! Вы умеете защищаться.|Great! You can spot scams."):t("Нұсқаулықты қайта оқып көріңіз.|Перечитайте руководство.|Re-read the guide."))+'</p><div class="row"><button class="btn" id="q-re">'+t("Қайта|Заново|Retry")+'</button><button class="btn g" id="q-gl">'+t("Нұсқаулық|Руководство|Guide")+"</button></div>";$("#q-re").onclick=quizStart;$("#q-gl").onclick=function(){show("learn")};return}
+var q=QZ[qi];b.innerHTML='<p class="mu">'+(qi+1)+" / "+QZ.length+'</p><div class="meter" style="margin-bottom:14px"><i style="width:'+qi/QZ.length*100+'%;background:var(--ac)"></i></div><h3>'+esc(t(q[0]))+"</h3>"+q[1].map(function(o,i){return'<button class="opt" data-i="'+i+'">'+esc(t(o))+"</button>"}).join("")+'<p id="q-fb"></p>';
+$$(".opt").forEach(function(o){o.onclick=function(){var i=+o.dataset.i;$$(".opt").forEach(function(x){x.disabled=true});$$(".opt")[q[2]].classList.add("r");if(i===q[2])qs++;else o.classList.add("w");$("#q-fb").innerHTML=(i===q[2]?"✅ ":"❌ ")+'<button class="btn sm" id="q-n">'+(qi===QZ.length-1?t("Нәтиже|Результат|Result"):t("Келесі|Далее|Next"))+"</button>";$("#q-n").onclick=function(){qi++;quizShow()}}})}
+/* help */
+var CK=["Жауап беруді тоқтаттым|Перестал(а) отвечать|I stopped replying","Банкке ресми нөмірмен шалдым|Позвонил(а) в банк по официальному номеру|I called my bank","Картаны бұғаттаттым|Заблокировал(а) карту|I blocked my card","Құпиясөздерді ауыстырдым|Сменил(а) пароли|I changed passwords","Скриншот сақтадым|Сохранил(а) скриншоты|I saved screenshots","102-ге хабарладым|Сообщил(а) в 102|I reported to 102"];
+function renderCk(){var s=ld("qa_ck",[]);$("#ck").innerHTML=CK.map(function(x,i){return'<label class="ck"><input type="checkbox" data-c="'+i+'"'+(s.indexOf(i)>-1?" checked":"")+"> <span>"+esc(t(x))+"</span></label>"}).join("");
+$$("[data-c]").forEach(function(c){c.onchange=function(){var s=ld("qa_ck",[]),i=+c.dataset.c;s=s.filter(function(x){return x!==i});if(c.checked)s.push(i);sv("qa_ck",s);if(s.length===CK.length)toast(t("Барлық қадам орындалды ✅|Все шаги выполнены ✅|All steps done ✅"))}})}
+$("#ck-r").onclick=function(){sv("qa_ck",[]);renderCk()};
+$("#ck-ai").onclick=function(){var s=ld("qa_ck",[]);show("chat");cht.ask(t("Мені алаяқ алдады. Орындаған қадамдарым: |Меня обманули мошенники. Что уже сделал(а): |I was scammed. Steps I’ve done: ")+(s.map(function(i){return t(CK[i])}).join("; ")||t("әзірге жоқ|пока ничего|none yet"))+t(". Әрі қарай не істеуім керек?|. Что делать дальше?|. What should I do next?"))};
+$("#warn").onclick=function(){share(t("⚠️ Қорған AI: банк не полиция атынан шалып, SMS-код, карта деректерін немесе «қауіпсіз шотқа» аударым сұраса — бұл алаяқтық. Қоңырауды үзіп, банкке өзіңіз шалыңыз. Полиция: 102.|⚠️ Qorgan AI: если от имени банка или полиции просят код из SMS, данные карты или перевод на «безопасный счёт» — это мошенники. Положите трубку и сами позвоните в банк. Полиция: 102.|⚠️ Qorgan AI: if someone claiming to be a bank or police asks for an SMS code, card data or a transfer to a “safe account”, it’s a scam. Hang up and call your bank yourself. Police: 102."))};
+$("#wipe").onclick=function(){modal(t("Барлық деректі өшіру?|Стереть все данные?|Erase all data?"),"<p>"+t("Тарих, тест нәтижесі, тақырып пен тіл өшеді.|История, результаты и настройки будут удалены.|History, quiz score and settings will be erased.")+"</p>",[{l:t("Бас тарту|Отмена|Cancel")},{l:t("Өшіру|Стереть|Erase"),c:"dg",f:function(){try{["qa_hist","qa_best","qa_ck","qa_theme","qa_lang"].forEach(function(k){localStorage.removeItem(k)})}catch(e){}renderCk();renderHome();toast("✅")}}])};
+$("#signs").innerHTML="";
+function renderSigns(){$("#signs").innerHTML=SG.map(function(s){return"<details><summary>"+esc(t(s[0]))+"</summary><p style='margin:8px 0 0'>"+esc(t(s[1]))+"</p></details>"}).join("")}
+var _al=applyLang;applyLang=function(){_al();renderSigns()};
+applyLang();show(location.hash.slice(1)||"home");
+</script>
+</body>
+</html>
