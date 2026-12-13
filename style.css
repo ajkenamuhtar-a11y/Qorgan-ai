@@ -1,3 +1,4 @@
+@font-face{font-family:"QA Montserrat";src:url("/montserrat.woff") format("woff");font-weight:100 900;font-style:normal;font-display:swap}
 :root{--bg:#090614;--card:#15102c;--card2:#1c1640;--ink:#f1eefc;--mute:#a9a3c7;--line:#2f2757;--silver:#cfd3e3;--brand:#8b6cff;--brand2:#b9a3ff;--hi:#ff5c6c;--mid:#ffb02e;--lo:#3ecf8e;--evbg:#2a1530;--nextbg:#241c3d;--shadow:0 10px 30px rgba(0,0,0,.45)}
 [data-theme=light]{--bg:#f5f2ff;--card:#fff;--card2:#f0ebff;--ink:#16102e;--mute:#625d82;--line:#ddd5f4;--silver:#8a90a6;--brand:#6d4aff;--brand2:#8b6cff;--hi:#d92d3f;--mid:#d97706;--lo:#16995f;--evbg:#fff1f3;--nextbg:#f3eeff;--shadow:0 10px 30px rgba(80,55,160,.12)}
 *{box-sizing:border-box}
@@ -228,3 +229,15 @@ html.nosc,html.nosc body{overflow:hidden}
 @keyframes sload{to{width:100%}}
 @keyframes shine{to{background-position:-200% 0}}
 @media(max-width:420px){#splash .stitle{font-size:36px}#splash .swel{font-size:21px}}
+
+/* ---- typography: Montserrat ---- */
+body,button,input,textarea{font-family:"QA Montserrat","Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{font-weight:500;letter-spacing:.1px}
+h1,h2,h3,.hero h1,.sec h2,.lead,.big,.stat .n,#splash .stitle{font-weight:800;letter-spacing:-.2px}
+.logo,.btn,.tab,.fl,.tile b,.drawer a,.q,.m.u{font-weight:800}
+b,strong,summary,.pill,.chip b,.ph b{font-weight:700}
+.hero h1{font-weight:900;letter-spacing:-.5px}
+.how,.hint,.tile span,.news p,.glos dd{font-weight:500}
+.btn,.ghost,.tab,.fl{letter-spacing:.2px}
+.tb{white-space:nowrap}
+@media(max-width:430px){.bl{display:none}.logo{font-size:16px;gap:7px}header.site .w{gap:6px}.tools{gap:4px}}

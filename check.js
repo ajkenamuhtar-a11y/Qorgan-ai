@@ -1,6 +1,6 @@
 (function(){
 let tab='text',rec=null,lastCtx='',lastCopy='';
-const SPR=k=>'/img/'+k+'.webp';
+const SPR=k=>'/'+k+'.webp';
 function stats(){const s=QA.stats();$('st-n').textContent=s.n;$('st-d').textContent=s.x;}stats();
 QA.renderHist($('hist'));$('histclr').onclick=()=>{QA.saveHist([]);QA.renderHist($('hist'));};
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+tab));});
