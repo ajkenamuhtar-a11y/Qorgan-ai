@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#120a33">
+<meta name="description" content="Алаяқтық туралы сұрақтарға ЖИ-дің қазақша жауабы">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Qorgan AI">
+<title>ЖИ-чат · Qorgan AI</title>
+<script>
+try{var t=localStorage.getItem('qa-theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}
+</script>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div id="splash"><div class="sp-in"><div class="ring"><i></i><i></i></div><img class="sp xl" src="/img/hero.webp" alt=""><div class="bubble">Сәлем! 👋 Мен — Қорған AI көмекшісімін</div><h1 class="stitle">Qorgan <span>AI</span></h1><p class="swel">Қош келдіңіз!</p><div class="sbar"><i></i></div><p class="sskip">Өту үшін басыңыз</p></div></div>
+<script src="/js/splash.js"></script>
+<header class="site"><div class="w">
+  <button class="tb burger" id="burger" type="button" aria-label="Мәзір">☰ Мәзір</button>
+  <a class="logo" href="/index.html"><img class="sp" src="/img/hero.webp" alt="">Qorgan <span>AI</span></a>
+  <div class="tools"><button class="tb" id="fsm" type="button" aria-label="Қаріпті кішірейту">A-</button><button class="tb" id="fsp" type="button" aria-label="Қаріпті үлкейту">A+</button><button class="tb" id="theme" type="button" aria-label="Тақырыпты ауыстыру">☀️</button></div>
+</div></header>
+<div class="ov" id="ov"></div>
+<nav class="drawer" id="nav"><div class="dh"><b>Qorgan <span>AI</span></b><button class="tb" id="nclose" type="button" aria-label="Жабу">✕</button></div><a href="/index.html"><span>🏠</span>Басты бет</a><a href="/check.html"><span>🔍</span>Тексеру</a><a href="/chat.html" class="on"><span>💬</span>ЖИ-чат</a><a href="/news.html"><span>📰</span>Жаңалықтар</a><a href="/learn.html"><span>🎮</span>Үйрен</a><a href="/help.html"><span>🚨</span>Көмек</a><a href="/about.html"><span>👥</span>Жоба туралы</a><div class="df">Алаяқтан қорғау көмекшісі<br>Команда Nova</div></nav>
+<section class="hero sm"><div class="w"><div><span class="pill">💬 ЖИ-чат</span><h1>Алаяқтық туралы ЖИ-мен сөйлесіңіз</h1><p class="lead2">Сұрақ қойыңыз: схемалар, қорғану жолдары, алданып қалсаңыз не істеу керек. Жауап қазақ тілінде.</p></div><img class="sp l" src="/img/bot.webp" alt=""></div></section>
+
+<main class="w" style="max-width:860px">
+ <div class="card pull">
+  <div class="ctxban" id="ctxban" style="display:none"></div>
+  <div class="chatbox"><div class="msgs" id="msgs"></div></div>
+  <div class="sugg" id="sugg">
+    <button class="ghost" data-q="Алаяқ қоңырау шалса не істеймін?" type="button">Алаяқ қоңырау шалса не істеймін?</button>
+    <button class="ghost" data-q="СМС-кодты қателесіп айтып қойдым, не істеймін?" type="button">Кодты айтып қойдым</button>
+    <button class="ghost" data-q="Қарт ата-анамды алаяқтан қалай қорғаймын?" type="button">Ата-анамды қалай қорғаймын?</button>
+    <button class="ghost" data-q="Сілтеменің жалған екенін қалай білемін?" type="button">Сілтеме жалған ба?</button>
+    <button class="ghost" data-q="Стоп-кредит деген не?" type="button">Стоп-кредит деген не?</button>
+  </div>
+  <div class="sendrow"><input type="text" id="q" placeholder="Сұрағыңызды жазыңыз..." autocomplete="off"><button class="btn" id="ask" type="button" style="padding:12px 20px">Жіберу</button></div>
+  <div class="row"><button class="ghost" id="clr" type="button">🧹 Чатты тазалау</button><span class="hint">ЖИ тек телефон және интернет алаяқтығы тақырыбында жауап береді. Жеке деректеріңізді жазбаңыз.</span></div>
+ </div>
+</main>
+<footer class="site"><div class="w">
+  <div class="cols">
+    <div><b style="font-size:18px">Qorgan AI</b><p style="margin:6px 0 0">Қазақстандықтарды телефон және интернет алаяқтарынан қорғауға көмектесетін жасанды интеллект көмекшісі. Команда Nova, АЖиОЗ 25-13.</p></div>
+    <div><b>Беттер</b><a href="/check.html">Тексеру</a><a href="/chat.html">ЖИ-чат</a><a href="/news.html">Жаңалықтар</a><a href="/learn.html">Үйрен</a></div>
+    <div><b>Көмек</b><a href="/help.html">Алданып қалсам?</a><a href="/help.html#phones">Сенім телефондары</a><a href="/about.html">Жоба туралы</a></div>
+  </div>
+  <div class="small">Ескерту: ЖИ талдауы кеңес беру сипатында және қателесуі мүмкін. Күмәнді жағдайда банктің ресми нөміріне өзіңіз хабарласыңыз. Тексеру тарихы мен санауыштар тек сіздің құрылғыңызда сақталады.</div>
+</div></footer>
+<script src="/js/common.js"></script>
+<script src="/js/chat.js"></script>
+</body></html>

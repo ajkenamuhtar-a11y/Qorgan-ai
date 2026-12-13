@@ -1,0 +1,25 @@
+{
+ "name": "Qorgan AI",
+ "short_name": "Qorgan AI",
+ "description": "Алаяқтықты жасанды интеллект арқылы тексеру",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#090614",
+ "theme_color": "#120a33",
+ "lang": "kk",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

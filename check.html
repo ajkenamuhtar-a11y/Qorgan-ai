@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#120a33">
+<meta name="description" content="Мәтінді, сілтемені немесе қоңырауды ЖИ арқылы тексеру">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Qorgan AI">
+<title>Алаяқтықты тексеру · Qorgan AI</title>
+<script>
+try{var t=localStorage.getItem('qa-theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}
+</script>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div id="splash"><div class="sp-in"><div class="ring"><i></i><i></i></div><img class="sp xl" src="/img/hero.webp" alt=""><div class="bubble">Сәлем! 👋 Мен — Қорған AI көмекшісімін</div><h1 class="stitle">Qorgan <span>AI</span></h1><p class="swel">Қош келдіңіз!</p><div class="sbar"><i></i></div><p class="sskip">Өту үшін басыңыз</p></div></div>
+<script src="/js/splash.js"></script>
+<header class="site"><div class="w">
+  <button class="tb burger" id="burger" type="button" aria-label="Мәзір">☰ Мәзір</button>
+  <a class="logo" href="/index.html"><img class="sp" src="/img/hero.webp" alt="">Qorgan <span>AI</span></a>
+  <div class="tools"><button class="tb" id="fsm" type="button" aria-label="Қаріпті кішірейту">A-</button><button class="tb" id="fsp" type="button" aria-label="Қаріпті үлкейту">A+</button><button class="tb" id="theme" type="button" aria-label="Тақырыпты ауыстыру">☀️</button></div>
+</div></header>
+<div class="ov" id="ov"></div>
+<nav class="drawer" id="nav"><div class="dh"><b>Qorgan <span>AI</span></b><button class="tb" id="nclose" type="button" aria-label="Жабу">✕</button></div><a href="/index.html"><span>🏠</span>Басты бет</a><a href="/check.html" class="on"><span>🔍</span>Тексеру</a><a href="/chat.html"><span>💬</span>ЖИ-чат</a><a href="/news.html"><span>📰</span>Жаңалықтар</a><a href="/learn.html"><span>🎮</span>Үйрен</a><a href="/help.html"><span>🚨</span>Көмек</a><a href="/about.html"><span>👥</span>Жоба туралы</a><div class="df">Алаяқтан қорғау көмекшісі<br>Команда Nova</div></nav>
+<section class="hero sm"><div class="w"><div><span class="pill">🔍 Тексеру</span><h1>Алаяқтықты тексеру</h1><p class="lead2">Мәтінді, сілтемені немесе қоңырау мазмұнын енгізіңіз. ЖИ қауіп деңгейін көрсетеді.</p></div><img class="sp l" src="/img/tabtext.webp" alt=""></div></section>
+
+<main class="w">
+ <div class="card pull">
+    <div class="row" style="margin:0 0 12px"><span class="chip">Бүгін тексерілді: <b id="st-n">0</b></span><span class="chip">Қауіпті табылды: <b id="st-d">0</b></span></div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-t="text"><img class="sp s" src="/img/tabtext.webp" alt="">Мәтін</button>
+      <button class="tab" role="tab" aria-selected="false" data-t="link"><img class="sp s" src="/img/tablink.webp" alt="">Сілтеме</button>
+      <button class="tab" role="tab" aria-selected="false" data-t="audio"><img class="sp s" src="/img/tabcall.webp" alt="">Қоңырау</button>
+    </div>
+    <div class="panel on" id="p-text">
+      <p class="lead">Қандай хабарлама келді?</p>
+      <p class="how">SMS, WhatsApp, Telegram немесе Instagram-дағы күмәнді хабарламаны көшіріп, төмендегі ұяшыққа қойыңыз.</p>
+      <textarea id="in-text" placeholder="Мысалы: «Картаңыз бұғатталды, СМС-кодты айтыңыз...»"></textarea>
+      <div class="row"><button class="ghost" data-paste="in-text" type="button">📋 Қою</button><button class="ghost" data-clear="in-text" type="button">🧹 Тазалау</button></div>
+      <div class="exlabel">Мысалды басыңыз, ол ұяшыққа өзі толады:</div>
+      <div class="row">
+        <button class="ghost" data-ex="Сәлеметсіз бе! Банктің қауіпсіздік қызметі. Картаңыздан күмәнді төлем жасалды, картаңыз бұғатталады. Қазір сізге СМС-код келеді, оны дереу айтыңыз, әйтпесе ақша жоғалады." type="button">🏦 Жалған банк</button>
+        <button class="ghost" data-ex="Тек бүгін! Инвестиция салыңыз, 3 күнде 300% кепілдендірілген пайда. Орын аз, қазір төлемесеңіз мүмкіндік кетеді. Жазылу үшін t.me/easy-profit-kz сілтемесін басыңыз." type="button">📈 Жалған инвестиция</button>
+        <button class="ghost" data-ex="Сәлем! Ертең сағат 15:00-де кездесеміз бе? Құжаттарды алып келемін." type="button">✅ Қарапайым хабар</button>
+      </div>
+    </div>
+    <div class="panel" id="p-link">
+      <p class="lead">Қандай сілтеме келді?</p>
+      <p class="how">Күмәнді сілтемені басып ашпаңыз! Оны көшіріп, мына жерге қойыңыз. Бұл қауіпсіз.</p>
+      <input type="text" id="in-link" placeholder="https://..." autocomplete="off">
+      <p class="how" style="margin-top:10px">Сілтемемен бірге келген хабарлама болса, оны да қосыңыз (міндетті емес):</p>
+      <textarea id="in-link-ctx" style="min-height:70px" placeholder="Сілтемемен бірге келген хабарлама"></textarea>
+      <div class="row"><button class="ghost" data-paste="in-link" type="button">📋 Қою</button><button class="ghost" data-clear="in-link" type="button">🧹 Тазалау</button><button class="ghost" data-exl="http://egov-bonus.xyz/pay" type="button">🔗 Мысал</button></div>
+    </div>
+    <div class="panel" id="p-audio">
+      <p class="lead">Қоңырау мазмұны</p>
+      <p class="how">Алаяқ не айтқанын микрофонмен қайталаңыз (Chrome) немесе мәтінін қолмен жазыңыз.</p>
+      <textarea id="in-audio" placeholder="Қоңырау шалушы не деді?"></textarea>
+      <div class="row"><button class="ghost" id="mic" type="button">🎤 Дауыспен енгізу</button><button class="ghost" data-clear="in-audio" type="button">🧹 Тазалау</button><button class="ghost" data-exa="Бұл полиция бөлімі. Сіздің атыңызға несие рәсімделіп жатыр. Ақшаңызды қауіпсіз шотқа аудару керек. Ешкімге айтпаңыз." type="button">📞 Мысал</button></div>
+      <p class="hint" id="mic-st"></p>
+    </div>
+    <div class="row"><button class="btn" id="go" type="button">🛡️ Тексеру</button></div>
+    <div class="spin" id="spin"><img class="sp s" src="/img/busy.webp" alt=""><span>ЖИ талдап жатыр, 10–40 секундқа дейін созылуы мүмкін...</span></div>
+    <div class="err" id="err"></div>
+ </div>
+
+ <div class="card res" id="res">
+    <div class="rhead"><img class="sp l" id="r-ic" alt=""><div><span class="badge" id="r-badge"></span><div class="big" id="r-pct"></div></div></div>
+    <div class="meter"><i id="r-bar"></i></div>
+    <p id="r-verdict" style="font-weight:700;font-size:17px"></p>
+    <h3>🔎 Дәлелдер</h3><div id="r-ev"></div>
+    <h3>✅ Не істеу керек</h3><ul id="r-adv"></ul>
+    <div class="next" id="r-next"><div><h3>📌 Егер алаяқ қайта жазса немесе қорқытса</h3><ol><li>Жауап бермеңіз және ақша аудармаңыз.</li><li>Нөмірді бұғаттаңыз, хабарламаның скриншотын сақтаңыз.</li><li>Банкке картаның артындағы ресми нөмір арқылы хабарласыңыз.</li><li>Полицияға <span class="num">102</span> нөміріне хабарлаңыз.</li></ol></div></div>
+    <div class="row"><button class="btn" id="copy" type="button">📤 Ескертуді көшіру</button><button class="ghost" id="share" type="button" style="display:none">Бөлісу</button><a class="ghost" id="tochat" href="/chat.html">💬 ЖИ-чатта талқылау</a><span class="hint" id="copy-st"></span></div>
+    <p class="hint">Көшірілген ескертуді ананыңызға, әжеңізге немесе достарыңызға жіберіңіз.</p>
+    <div class="mode" id="r-mode"></div>
+ </div>
+
+ <div class="card">
+    <p class="lead">🕘 Соңғы тексерулер тарихы</p>
+    <p class="how">Тек осы құрылғының жадында сақталады, басқа ешкімге көрінбейді.</p>
+    <button class="ghost" id="histclr" type="button">Тарихты тазалау</button>
+    <div class="hist" id="hist"></div>
+ </div>
+ <p class="hint" style="text-align:center">ЖИ талдауы ақпараттық-кеңес беру сипатында. Карта нөмірін, ЖСН, құпиясөз бен СМС-кодты ешқашан енгізбеңіз.</p>
+</main>
+<footer class="site"><div class="w">
+  <div class="cols">
+    <div><b style="font-size:18px">Qorgan AI</b><p style="margin:6px 0 0">Қазақстандықтарды телефон және интернет алаяқтарынан қорғауға көмектесетін жасанды интеллект көмекшісі. Команда Nova, АЖиОЗ 25-13.</p></div>
+    <div><b>Беттер</b><a href="/check.html">Тексеру</a><a href="/chat.html">ЖИ-чат</a><a href="/news.html">Жаңалықтар</a><a href="/learn.html">Үйрен</a></div>
+    <div><b>Көмек</b><a href="/help.html">Алданып қалсам?</a><a href="/help.html#phones">Сенім телефондары</a><a href="/about.html">Жоба туралы</a></div>
+  </div>
+  <div class="small">Ескерту: ЖИ талдауы кеңес беру сипатында және қателесуі мүмкін. Күмәнді жағдайда банктің ресми нөміріне өзіңіз хабарласыңыз. Тексеру тарихы мен санауыштар тек сіздің құрылғыңызда сақталады.</div>
+</div></footer>
+<script src="/js/common.js"></script>
+<script src="/js/check.js"></script>
+</body></html>

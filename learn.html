@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#120a33">
+<meta name="description" content="Алаяқты танып көр тренажері, белгілер және терминдер">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Qorgan AI">
+<title>Үйрен · Qorgan AI</title>
+<script>
+try{var t=localStorage.getItem('qa-theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}
+</script>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div id="splash"><div class="sp-in"><div class="ring"><i></i><i></i></div><img class="sp xl" src="/img/hero.webp" alt=""><div class="bubble">Сәлем! 👋 Мен — Қорған AI көмекшісімін</div><h1 class="stitle">Qorgan <span>AI</span></h1><p class="swel">Қош келдіңіз!</p><div class="sbar"><i></i></div><p class="sskip">Өту үшін басыңыз</p></div></div>
+<script src="/js/splash.js"></script>
+<header class="site"><div class="w">
+  <button class="tb burger" id="burger" type="button" aria-label="Мәзір">☰ Мәзір</button>
+  <a class="logo" href="/index.html"><img class="sp" src="/img/hero.webp" alt="">Qorgan <span>AI</span></a>
+  <div class="tools"><button class="tb" id="fsm" type="button" aria-label="Қаріпті кішірейту">A-</button><button class="tb" id="fsp" type="button" aria-label="Қаріпті үлкейту">A+</button><button class="tb" id="theme" type="button" aria-label="Тақырыпты ауыстыру">☀️</button></div>
+</div></header>
+<div class="ov" id="ov"></div>
+<nav class="drawer" id="nav"><div class="dh"><b>Qorgan <span>AI</span></b><button class="tb" id="nclose" type="button" aria-label="Жабу">✕</button></div><a href="/index.html"><span>🏠</span>Басты бет</a><a href="/check.html"><span>🔍</span>Тексеру</a><a href="/chat.html"><span>💬</span>ЖИ-чат</a><a href="/news.html"><span>📰</span>Жаңалықтар</a><a href="/learn.html" class="on"><span>🎮</span>Үйрен</a><a href="/help.html"><span>🚨</span>Көмек</a><a href="/about.html"><span>👥</span>Жоба туралы</a><div class="df">Алаяқтан қорғау көмекшісі<br>Команда Nova</div></nav>
+<section class="hero sm"><div class="w"><div><span class="pill">🎮 Үйрен</span><h1>Алаяқты таныуды үйреніңіз</h1><p class="lead2">Тренажерде 8 жағдайды шешіңіз, 6 негізгі белгіні және терминдерді оқыңыз.</p></div><img class="sp l" src="/img/cool.webp" alt=""></div></section>
+
+<main class="w">
+ <div class="sec c" style="margin-top:20px"><h2>🎮 Алаяқты танып көр!</h2><p>Жағдайды оқып, қайсысы алаяқ екенін анықтаңыз</p></div>
+ <div class="card" style="max-width:760px;margin-left:auto;margin-right:auto">
+    <div class="row" style="justify-content:space-between;margin:0"><b id="qn"></b><b id="qs" style="color:var(--brand2)"></b></div>
+    <div class="bar"><i id="qbar"></i></div>
+    <span class="chip" id="qtype"></span>
+    <div class="q" id="qtext" style="white-space:pre-wrap"></div>
+    <div class="two"><button class="btn bad" id="qyes" type="button">🚨 Бұл — АЛАЯҚ!</button><button class="btn good" id="qno" type="button">✅ Бұл — ҚАУІПСІЗ</button></div>
+    <div class="fb" id="qfb"></div>
+    <div class="row"><button class="ghost" id="qnext" type="button" style="display:none">Келесі →</button></div>
+ </div>
+ <div class="sec c"><h2>📚 Алаяқтықтың 6 негізгі белгісі</h2><p>Кез келген алаяқ осы тәсілдердің біреуін қолданады</p></div>
+ <div class="grid g3"><div class="tile"><div class="ic">🏦</div><b>Банк, полиция немесе мемлекеттік орган атынан сөйлеу</b><span>Нағыз қызметкер СМС-кодты немесе құпиясөзді сұрамайды.</span></div><div class="tile"><div class="ic">⏰</div><b>Асықтыру мен қорқыту</b><span>«Дереу», «қазір», «бұғатталады» деген сөздер ойлануға мұрша бермейді.</span></div><div class="tile"><div class="ic">💸</div><b>Оңай табыс уәдесі</b><span>«3 күнде 300%» сияқты кепілді пайда болмайды.</span></div><div class="tile"><div class="ic">🔐</div><b>СМС-код, карта деректері, ЖСН сұрау</b><span>Бұл деректерді ешкімге айтпаңыз.</span></div><div class="tile"><div class="ic">🔗</div><b>Күмәнді сілтеме</b><span>Ресми емес домен немесе қысқартылған сілтеме (bit.ly, t.me).</span></div><div class="tile"><div class="ic">🛡️</div><b>«Қауіпсіз шотқа аудар» талабы</b><span>Нағыз банк ақшаны басқа шотқа аудартпайды.</span></div></div>
+ <div class="sec c"><h2>📖 Терминдер сөздігі</h2></div>
+ <div class="card"><dl class="glos" style="margin:0"><dt>Фишинг</dt><dd>Сенімді сайт немесе ұйым болып көрініп, деректеріңізді (құпиясөз, карта) алдап алу.</dd><dt>Вишинг</dt><dd>Телефон қоңырауы арқылы жасалатын алаяқтық: банк немесе полиция қызметкері болып таныстырады.</dd><dt>Смишинг</dt><dd>SMS немесе мессенджер хабарламасы арқылы жасалатын фишинг, көбіне сілтеме болады.</dd><dt>Әлеуметтік инженерия</dt><dd>Техникалық тәсілмен емес, адамның сенімі мен қорқынышын пайдаланып алдау.</dd><dt>Дроп (дроппер)</dt><dd>Алаяқтар ақшаны өз картасына түсіріп, оны әрі қарай жіберуге пайдаланатын адам. Мұндай «жұмысқа» келісу заң бұзуға әкелуі мүмкін.</dd><dt>Дипфейк</dt><dd>Жасанды интеллект арқылы жасалған жалған дауыс, сурет немесе бейне.</dd><dt>Қашықтан қолжетімділік</dt><dd>AnyDesk, TeamViewer секілді бағдарлама арқылы басқа адамның құрылғысын басқару. Алаяқтар оны банк қосымшасына кіру үшін пайдаланады.</dd></dl></div>
+ <div class="card" style="text-align:center"><p class="lead">Өзіңізде күмәнді хабарлама бар ма?</p><a class="btn" href="/check.html">🛡️ Тексеру</a></div>
+</main>
+<footer class="site"><div class="w">
+  <div class="cols">
+    <div><b style="font-size:18px">Qorgan AI</b><p style="margin:6px 0 0">Қазақстандықтарды телефон және интернет алаяқтарынан қорғауға көмектесетін жасанды интеллект көмекшісі. Команда Nova, АЖиОЗ 25-13.</p></div>
+    <div><b>Беттер</b><a href="/check.html">Тексеру</a><a href="/chat.html">ЖИ-чат</a><a href="/news.html">Жаңалықтар</a><a href="/learn.html">Үйрен</a></div>
+    <div><b>Көмек</b><a href="/help.html">Алданып қалсам?</a><a href="/help.html#phones">Сенім телефондары</a><a href="/about.html">Жоба туралы</a></div>
+  </div>
+  <div class="small">Ескерту: ЖИ талдауы кеңес беру сипатында және қателесуі мүмкін. Күмәнді жағдайда банктің ресми нөміріне өзіңіз хабарласыңыз. Тексеру тарихы мен санауыштар тек сіздің құрылғыңызда сақталады.</div>
+</div></footer>
+<script src="/js/common.js"></script>
+<script src="/js/learn.js"></script>
+</body></html>
