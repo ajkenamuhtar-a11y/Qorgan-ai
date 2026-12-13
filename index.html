@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="kk">
+<html translate="no" lang="kk">
 <head>
+<meta name="google" content="notranslate">
 <meta charset="utf-8">
 <title>Qorgan AI — ЖИ қорғаны</title>
 <meta name="description" content="Qorgan AI — SMS, сілтеме және қоңырауды тексеретін алаяқтықтан қорғайтын ЖИ-көмекші">
@@ -306,6 +307,7 @@ function lvOf(s){return s>=55?"bd":s>=25?"wa":"ok"}
 function ring(s,c){return'<svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--ln)" stroke-width="9"/><circle id="rg" cx="50" cy="50" r="44" fill="none" stroke="'+c+'" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 277" transform="rotate(-90 50 50)" style="transition:stroke-dasharray .9s"/><text x="50" y="58" text-anchor="middle" font-size="26" font-weight="700" fill="currentColor">'+s+'</text></svg>'}
 function warnText(r){return"⚠️ Qorgan AI ("+t(LV[r.lv][0])+", "+r.score+"/100): "+(r.type?r.type+". ":"")+r.flags.slice(0,3).map(function(f){return f.t}).join("; ")+". "+t("Код айтпаңыз, ақша аудармаңыз, банкке ресми нөмірмен шалыңыз.|Не называйте коды, не переводите деньги, звоните в банк по официальному номеру.|Don’t share codes or send money; call your bank on its official number.")}
 function renderRes(r,busy){var el=$("#res"),col={ok:"var(--ok)",wa:"var(--wa)",bd:"var(--bd)"}[r.lv];el.hidden=false;
+if(busy){el.innerHTML='<div style="text-align:center;padding:36px 10px"><div style="font-size:42px">🤖</div><h3 style="margin:10px 0 4px">⏳ '+t("ЖИ талдап жатыр...|ИИ анализирует...|AI is analysing...")+'</h3><p class="mu">'+t("Бірнеше секунд күтіңіз|Подождите несколько секунд|Please wait a few seconds")+'</p></div>';return}
 el.innerHTML='<div class="row" style="gap:16px;flex-wrap:nowrap">'+ring(r.score,col)+'<div><h2 class="'+LV[r.lv][1]+'" style="margin:0">'+esc(t(LV[r.lv][0]))+'</h2>'+(r.type?'<span class="bk ac">'+esc(r.type)+'</span> ':'')+'<span class="bk '+(r.ai?"ok":"wa")+'">'+(r.ai?"🤖 AI + "+t("ережелер|правила|rules"):"📏 "+t("тек ережелер|только правила|rules only"))+'</span></div></div>'+
 (busy?'<p class="mu">⏳ '+t("ЖИ мағынасын талдап жатыр...|ИИ разбирает смысл...|AI is reading the meaning...")+'</p>':"")+(r.sum?'<p>'+esc(r.sum)+'</p>':"")+
 '<h3>🔎 '+t("Дәлелдер|Доводы|Evidence")+'</h3>'+(r.flags.length?'<ul class="ev">'+r.flags.map(function(f){return'<li class="'+(f.w>=25?"h":"")+'"><b>'+esc(f.t)+'</b>'+esc(f.d||"")+'</li>'}).join("")+'</ul>':'<p class="mu">'+t("Қауіп белгісі табылмады.|Признаков не найдено.|No red flags found.")+'</p>')+
